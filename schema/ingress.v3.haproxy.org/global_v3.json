@@ -127,6 +127,18 @@
               "maximum": 4294967295,
               "minimum": 0
             },
+            "counters": {
+              "description": "counters\nEnum: [\"enabled\",\"disabled\"]",
+              "type": "string",
+              "enum": [
+                "enabled",
+                "disabled"
+              ]
+            },
+            "quick_exit": {
+              "description": "quick exit",
+              "type": "boolean"
+            },
             "quiet": {
               "description": "quiet",
               "type": "boolean"
@@ -524,6 +536,11 @@
             }
           },
           "additionalProperties": false
+        },
+        "log_tag": {
+          "description": "log tag\nPattern: ^[^\\s]+$",
+          "type": "string",
+          "pattern": "^[^\\s]+$"
         },
         "log_target_list": {
           "description": "log target list",
@@ -1509,6 +1526,10 @@
               "description": "issuers chain path",
               "type": "string"
             },
+            "key_base": {
+              "description": "key base",
+              "type": "string"
+            },
             "load_extra_files": {
               "description": "load extra files",
               "type": "string"
@@ -2160,6 +2181,13 @@
             "force_private_cache": {
               "description": "force private cache",
               "type": "boolean"
+            },
+            "hard_maxrecord": {
+              "description": "hard maxrecord\nMaximum: 2.147483647e+09\nMinimum: 0",
+              "type": "integer",
+              "format": "int64",
+              "maximum": 2147483647,
+              "minimum": 0
             },
             "keylog": {
               "description": "keylog\nEnum: [\"enabled\",\"disabled\"]",

@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 91.37% | 4149 | 10990 | 83 |
+| 91.35% | 4150 | 10992 | 83 |
 
 ### Missing Schemas
 
@@ -570,6 +570,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | temporal.io | |
 | --- | --- |
+| clusterconnection | v1alpha1 |
 | connection | v1alpha1 |
 | temporalconnection | v1alpha1 |
 | temporalworkerdeployment | v1alpha1 |

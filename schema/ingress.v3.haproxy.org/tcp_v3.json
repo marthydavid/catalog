@@ -616,6 +616,12 @@
                 "format": "int64",
                 "minimum": 0
               },
+              "client_hs_timeout": {
+                "description": "client hs timeout\nMinimum: 0",
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
               "client_timeout": {
                 "description": "client timeout\nMinimum: 0",
                 "type": "integer",
@@ -2607,6 +2613,12 @@
                   "disabled"
                 ]
               },
+              "max_session_srv_conns": {
+                "description": "max session srv conns\nMinimum: 0",
+                "type": "integer",
+                "format": "int64",
+                "minimum": 0
+              },
               "maxconn": {
                 "description": "maxconn",
                 "type": "integer",
@@ -2716,18 +2728,26 @@
                       "x-kubernetes-preserve-unknown-fields": true
                     },
                     "type": {
-                      "description": "type\nRequired: true\nEnum: [\"reject\",\"accept\",\"send-retry\",\"dgram-drop\"]",
+                      "description": "type\nRequired: true\nEnum: [\"reject\",\"accept\",\"send-retry\",\"dgram-drop\",\"do-log\"]",
                       "type": "string",
                       "enum": [
                         "reject",
                         "accept",
                         "send-retry",
-                        "dgram-drop"
+                        "dgram-drop",
+                        "do-log"
                       ]
                     }
                   },
                   "additionalProperties": false
                 }
+              },
+              "rate_limit_sessions": {
+                "description": "rate limit sessions\nMaximum: 4.294967295e+09\nMinimum: 0",
+                "type": "integer",
+                "format": "int64",
+                "maximum": 4294967295,
+                "minimum": 0
               },
               "socket_stats": {
                 "description": "socket stats\nEnum: [\"enabled\",\"disabled\"]",
@@ -3098,6 +3118,10 @@
                 "type": "integer",
                 "format": "int64",
                 "minimum": 0
+              },
+              "tcp_clflog": {
+                "description": "tcp clflog",
+                "type": "boolean"
               },
               "tcp_request_rule_list": {
                 "description": "TCP request rule list",
