@@ -32,7 +32,6 @@
           }
         },
         "dataExchangeRef": {
-          "description": "BigQueryAnalyticsHubDataExchangeRef defines the resource reference to BigQueryAnalyticsHubDataExchange, which \"External\" field holds the GCP identifier for the KRM object.",
           "type": "object",
           "oneOf": [
             {
@@ -67,15 +66,15 @@
           ],
           "properties": {
             "external": {
-              "description": "A reference to an externally managed BigQueryAnalyticsHubDataExchange resource. Should be in the format \"projects/{{projectID}}/locations/{{location}}/dataexchanges/{{dataexchangeID}}\".",
+              "description": "The DataExchange selfLink, when not managed by Config Connector.",
               "type": "string"
             },
             "name": {
-              "description": "The name of a BigQueryAnalyticsHubDataExchange resource.",
+              "description": "The `name` field of a `DataExchange` resource.",
               "type": "string"
             },
             "namespace": {
-              "description": "The namespace of a BigQueryAnalyticsHubDataExchange resource.",
+              "description": "The `namespace` field of a `DataExchange` resource.",
               "type": "string"
             }
           },
@@ -249,15 +248,15 @@
                   ],
                   "properties": {
                     "external": {
-                      "description": "A reference to an externally-managed BigQueryDataset resource. Should be in the format \"projects/{{projectID}}/datasets/{{datasetID}}\".",
+                      "description": "If provided must be in the format `projects/[project_id]/datasets/[dataset_id]`.",
                       "type": "string"
                     },
                     "name": {
-                      "description": "The name of a BigQueryDataset resource.",
+                      "description": "The `metadata.name` field of a `BigQueryDataset` resource.",
                       "type": "string"
                     },
                     "namespace": {
-                      "description": "The namespace of a BigQueryDataset resource.",
+                      "description": "The `metadata.namespace` field of a `BigQueryDataset` resource.",
                       "type": "string"
                     }
                   },
@@ -269,15 +268,36 @@
                   "properties": {
                     "enabled": {
                       "description": "Optional. If true, enable restricted export.",
-                      "type": "boolean"
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "description": "The bool value.",
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
                     },
                     "restrictDirectTableAccess": {
                       "description": "Optional. If true, restrict direct table access (read api/tabledata.list) on linked table.",
-                      "type": "boolean"
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "description": "The bool value.",
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
                     },
                     "restrictQueryResult": {
                       "description": "Optional. If true, restrict export of query result derived from restricted linked dataset table.",
-                      "type": "boolean"
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "description": "The bool value.",
+                          "type": "boolean"
+                        }
+                      },
+                      "additionalProperties": false
                     }
                   },
                   "additionalProperties": false
@@ -288,55 +308,9 @@
                   "items": {
                     "type": "object",
                     "properties": {
-                      "tableRef": {
-                        "description": "Optional. A reference to a BigQueryTable. Format: `projects/{projectId}/datasets/{datasetId}/tables/{tableId}` Example:\"projects/test_project/datasets/test_dataset/tables/test_table\"",
-                        "type": "object",
-                        "oneOf": [
-                          {
-                            "required": [
-                              "name"
-                            ],
-                            "not": {
-                              "required": [
-                                "external"
-                              ]
-                            }
-                          },
-                          {
-                            "required": [
-                              "external"
-                            ],
-                            "not": {
-                              "anyOf": [
-                                {
-                                  "required": [
-                                    "name"
-                                  ]
-                                },
-                                {
-                                  "required": [
-                                    "namespace"
-                                  ]
-                                }
-                              ]
-                            }
-                          }
-                        ],
-                        "properties": {
-                          "external": {
-                            "description": "A reference to an externally-managed BigQueryTable resource. Should be in the format \"projects/{{projectID}}/datasets/{{datasetsID}}/tables/{{tableID}}\".",
-                            "type": "string"
-                          },
-                          "name": {
-                            "description": "The name of a BigQueryTable resource.",
-                            "type": "string"
-                          },
-                          "namespace": {
-                            "description": "The namespace of a BigQueryTable resource.",
-                            "type": "string"
-                          }
-                        },
-                        "additionalProperties": false
+                      "table": {
+                        "description": "Optional. Format: For table: `projects/{projectId}/datasets/{datasetId}/tables/{tableId}` Example:\"projects/test_project/datasets/test_dataset/tables/test_table\"",
+                        "type": "string"
                       }
                     },
                     "additionalProperties": false

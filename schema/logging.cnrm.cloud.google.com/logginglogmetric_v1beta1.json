@@ -114,7 +114,8 @@
           "oneOf": [
             {
               "required": [
-                "name"
+                "name",
+                "kind"
               ],
               "not": {
                 "required": [
@@ -136,6 +137,11 @@
                   {
                     "required": [
                       "namespace"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "kind"
                     ]
                   }
                 ]

@@ -51,33 +51,16 @@
               "type": "string"
             }
           },
-          "additionalProperties": false,
-          "x-kubernetes-validations": [
-            {
-              "rule": "self == oldSelf",
-              "message": "condition is immutable"
-            }
-          ]
+          "additionalProperties": false
         },
         "member": {
           "description": "Immutable. The IAM identity to be bound to the role. Exactly one of 'member' or 'memberFrom' must be used.",
-          "type": "string",
-          "x-kubernetes-validations": [
-            {
-              "rule": "self == oldSelf",
-              "message": "member is immutable"
-            }
-          ]
+          "type": "string"
         },
         "memberFrom": {
           "description": "Immutable. The IAM identity to be bound to the role. Exactly one of 'member' or 'memberFrom' must be used, and only one subfield within 'memberFrom' can be used.",
           "type": "object",
           "oneOf": [
-            {
-              "required": [
-                "bigQueryConnectionConnectionRef"
-              ]
-            },
             {
               "required": [
                 "logSinkRef"
@@ -100,32 +83,6 @@
             }
           ],
           "properties": {
-            "bigQueryConnectionConnectionRef": {
-              "description": "BigQueryConnectionConnection whose service account is to be bound to the role. Use the Type field to specify the connection type. For \"spark\" connetion, the service account is in `status.observedState.spark.serviceAccountID`. For \"cloudSQL\" connection, the service account is in `status.observedState.cloudSQL.serviceAccountID`. For \"cloudResource\" connection, the service account is in `status.observedState.cloudResource.serviceAccountID`.",
-              "type": "object",
-              "required": [
-                "name",
-                "type"
-              ],
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "namespace": {
-                  "type": "string"
-                },
-                "type": {
-                  "description": "Type field specifies the connection type of the BigQueryConnectionConnection resource, whose service account is to be bound to the role.",
-                  "type": "string",
-                  "enum": [
-                    "spark",
-                    "cloudSQL",
-                    "cloudResource"
-                  ]
-                }
-              },
-              "additionalProperties": false
-            },
             "logSinkRef": {
               "description": "The LoggingLogSink whose writer identity (i.e. its 'status.writerIdentity') is to be bound to the role.",
               "type": "object",
@@ -191,16 +148,10 @@
               "additionalProperties": false
             }
           },
-          "additionalProperties": false,
-          "x-kubernetes-validations": [
-            {
-              "rule": "self == oldSelf",
-              "message": "memberFrom is immutable"
-            }
-          ]
+          "additionalProperties": false
         },
         "resourceRef": {
-          "description": "Immutable. Required. The GCP resource to set the IAM policy on (e.g. organization, project...)",
+          "description": "Immutable. Required. The GCP resource to set the IAM policy on.",
           "type": "object",
           "required": [
             "kind"
@@ -264,15 +215,12 @@
           ],
           "properties": {
             "apiVersion": {
-              "description": "APIVersion of the referenced resource",
               "type": "string"
             },
             "external": {
-              "description": "The external name of the referenced resource",
               "type": "string"
             },
             "kind": {
-              "description": "Kind of the referenced resource",
               "type": "string"
             },
             "name": {
@@ -282,24 +230,12 @@
               "type": "string"
             }
           },
-          "additionalProperties": false,
-          "x-kubernetes-validations": [
-            {
-              "rule": "self == oldSelf",
-              "message": "resourceRef is immutable"
-            }
-          ]
+          "additionalProperties": false
         },
         "role": {
           "description": "Immutable. Required. The role for which the Member will be bound.",
           "type": "string",
-          "pattern": "^((projects|organizations)/[^/]+/)?roles/[\\w_\\.]+$",
-          "x-kubernetes-validations": [
-            {
-              "rule": "self == oldSelf",
-              "message": "role is immutable"
-            }
-          ]
+          "pattern": "^((projects|organizations)/[^/]+/)?roles/[\\w_\\.]+$"
         }
       },
       "additionalProperties": false

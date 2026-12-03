@@ -97,8 +97,14 @@
           "additionalProperties": false
         },
         "resourceID": {
-          "description": "Optional. The name of the resource. Used for creation and acquisition. When unset, the value of `metadata.name` is used as the default.",
-          "type": "string"
+          "description": "Immutable. Optional. The name of the resource. Used for creation and acquisition. When unset, the value of `metadata.name` is used as the default.",
+          "type": "string",
+          "x-kubernetes-validations": [
+            {
+              "rule": "self == oldSelf",
+              "message": "ResourceID field is immutable"
+            }
+          ]
         }
       },
       "additionalProperties": false

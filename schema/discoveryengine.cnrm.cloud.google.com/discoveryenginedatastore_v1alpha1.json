@@ -112,8 +112,14 @@
           "additionalProperties": false
         },
         "resourceID": {
-          "description": "The DiscoveryEngineDataStore name. If not given, the metadata.name will be used.",
-          "type": "string"
+          "description": "Immutable. The DiscoveryEngineDataStore name. If not given, the metadata.name will be used.",
+          "type": "string",
+          "x-kubernetes-validations": [
+            {
+              "rule": "self == oldSelf",
+              "message": "ResourceID field is immutable"
+            }
+          ]
         },
         "solutionTypes": {
           "description": "The solutions that the data store enrolls. Available solutions for each\n[industry_vertical][google.cloud.discoveryengine.v1.DataStore.industry_vertical]:\n\n* `MEDIA`: `SOLUTION_TYPE_RECOMMENDATION` and `SOLUTION_TYPE_SEARCH`.\n* `SITE_SEARCH`: `SOLUTION_TYPE_SEARCH` is automatically enrolled. Other\n  solutions cannot be enrolled.",
@@ -234,7 +240,7 @@
               "type": "string"
             },
             "defaultSchemaID": {
-              "description": "Output only. The id of the default [Schema][google.cloud.discoveryengine.v1.Schema] associated to this data store.",
+              "description": "Output only. The id of the default [Schema][google.cloud.discoveryengine.v1.Schema] asscociated to this data store.",
               "type": "string"
             }
           },

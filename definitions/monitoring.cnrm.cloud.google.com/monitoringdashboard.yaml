@@ -1,4 +1,4 @@
-# Copyright 2026 Google LLC
+# Copyright 2020 Google LLC
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -16,7 +16,7 @@ apiVersion: apiextensions.k8s.io/v1
 kind: CustomResourceDefinition
 metadata:
   annotations:
-    cnrm.cloud.google.com/version: 1.144.0
+    cnrm.cloud.google.com/version: 1.125.0
   creationTimestamp: null
   labels:
     cnrm.cloud.google.com/managed-by-kcc: "true"
@@ -112,16 +112,16 @@ spec:
                                       - external
                                     properties:
                                       external:
-                                        description: The value of an externally managed
-                                          MonitoringAlertPolicy resource. Should be
-                                          in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                        description: The MonitoringAlertPolicy link
+                                          in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                          when not managed by Config Connector.
                                         type: string
                                       name:
-                                        description: The name of a MonitoringAlertPolicy
+                                        description: The `name` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                       namespace:
-                                        description: The namespace of a MonitoringAlertPolicy
+                                        description: The `namespace` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                     type: object
@@ -157,12 +157,15 @@ spec:
                                           - external
                                         required:
                                         - name
+                                        - kind
                                       - not:
                                           anyOf:
                                           - required:
                                             - name
                                           - required:
                                             - namespace
+                                          - required:
+                                            - kind
                                         required:
                                         - external
                                       properties:
@@ -236,10 +239,6 @@ spec:
                                     description: Optional. A list of alert policies
                                       to filter the incident list by.
                                     items:
-                                      description: MonitoringAlertPolicyRef defines
-                                        the resource reference to MonitoringAlertPolicy,
-                                        which "External" field holds the GCP identifier
-                                        for the KRM object.
                                       oneOf:
                                       - not:
                                           required:
@@ -256,17 +255,17 @@ spec:
                                         - external
                                       properties:
                                         external:
-                                          description: The value of an externally
-                                            managed MonitoringAlertPolicy resource.
-                                            Should be in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                          description: The MonitoringAlertPolicy link
+                                            in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                            when not managed by Config Connector.
                                           type: string
                                         name:
-                                          description: The name of a MonitoringAlertPolicy
+                                          description: The `name` field of a `MonitoringAlertPolicy`
                                             resource.
                                           type: string
                                         namespace:
-                                          description: The namespace of a MonitoringAlertPolicy
-                                            resource.
+                                          description: The `namespace` field of a
+                                            `MonitoringAlertPolicy` resource.
                                           type: string
                                       type: object
                                     type: array
@@ -288,12 +287,15 @@ spec:
                                           - external
                                         required:
                                         - name
+                                        - kind
                                       - not:
                                           anyOf:
                                           - required:
                                             - name
                                           - required:
                                             - namespace
+                                          - required:
+                                            - kind
                                         required:
                                         - external
                                       properties:
@@ -2161,16 +2163,16 @@ spec:
                                 - external
                               properties:
                                 external:
-                                  description: The value of an externally managed
-                                    MonitoringAlertPolicy resource. Should be in the
-                                    format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                  description: The MonitoringAlertPolicy link in the
+                                    form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                    when not managed by Config Connector.
                                   type: string
                                 name:
-                                  description: The name of a MonitoringAlertPolicy
+                                  description: The `name` field of a `MonitoringAlertPolicy`
                                     resource.
                                   type: string
                                 namespace:
-                                  description: The namespace of a MonitoringAlertPolicy
+                                  description: The `namespace` field of a `MonitoringAlertPolicy`
                                     resource.
                                   type: string
                               type: object
@@ -2204,12 +2206,15 @@ spec:
                                     - external
                                   required:
                                   - name
+                                  - kind
                                 - not:
                                     anyOf:
                                     - required:
                                       - name
                                     - required:
                                       - namespace
+                                    - required:
+                                      - kind
                                   required:
                                   - external
                                 properties:
@@ -2282,10 +2287,6 @@ spec:
                               description: Optional. A list of alert policies to filter
                                 the incident list by.
                               items:
-                                description: MonitoringAlertPolicyRef defines the
-                                  resource reference to MonitoringAlertPolicy, which
-                                  "External" field holds the GCP identifier for the
-                                  KRM object.
                                 oneOf:
                                 - not:
                                     required:
@@ -2302,16 +2303,16 @@ spec:
                                   - external
                                 properties:
                                   external:
-                                    description: The value of an externally managed
-                                      MonitoringAlertPolicy resource. Should be in
-                                      the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                    description: The MonitoringAlertPolicy link in
+                                      the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                      when not managed by Config Connector.
                                     type: string
                                   name:
-                                    description: The name of a MonitoringAlertPolicy
+                                    description: The `name` field of a `MonitoringAlertPolicy`
                                       resource.
                                     type: string
                                   namespace:
-                                    description: The namespace of a MonitoringAlertPolicy
+                                    description: The `namespace` field of a `MonitoringAlertPolicy`
                                       resource.
                                     type: string
                                 type: object
@@ -2334,12 +2335,15 @@ spec:
                                     - external
                                   required:
                                   - name
+                                  - kind
                                 - not:
                                     anyOf:
                                     - required:
                                       - name
                                     - required:
                                       - namespace
+                                    - required:
+                                      - kind
                                   required:
                                   - external
                                 properties:
@@ -4026,16 +4030,16 @@ spec:
                                     - external
                                   properties:
                                     external:
-                                      description: The value of an externally managed
-                                        MonitoringAlertPolicy resource. Should be
-                                        in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                      description: The MonitoringAlertPolicy link
+                                        in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                        when not managed by Config Connector.
                                       type: string
                                     name:
-                                      description: The name of a MonitoringAlertPolicy
+                                      description: The `name` field of a `MonitoringAlertPolicy`
                                         resource.
                                       type: string
                                     namespace:
-                                      description: The namespace of a MonitoringAlertPolicy
+                                      description: The `namespace` field of a `MonitoringAlertPolicy`
                                         resource.
                                       type: string
                                   type: object
@@ -4070,12 +4074,15 @@ spec:
                                         - external
                                       required:
                                       - name
+                                      - kind
                                     - not:
                                         anyOf:
                                         - required:
                                           - name
                                         - required:
                                           - namespace
+                                        - required:
+                                          - kind
                                       required:
                                       - external
                                     properties:
@@ -4149,10 +4156,6 @@ spec:
                                   description: Optional. A list of alert policies
                                     to filter the incident list by.
                                   items:
-                                    description: MonitoringAlertPolicyRef defines
-                                      the resource reference to MonitoringAlertPolicy,
-                                      which "External" field holds the GCP identifier
-                                      for the KRM object.
                                     oneOf:
                                     - not:
                                         required:
@@ -4169,16 +4172,16 @@ spec:
                                       - external
                                     properties:
                                       external:
-                                        description: The value of an externally managed
-                                          MonitoringAlertPolicy resource. Should be
-                                          in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                        description: The MonitoringAlertPolicy link
+                                          in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                          when not managed by Config Connector.
                                         type: string
                                       name:
-                                        description: The name of a MonitoringAlertPolicy
+                                        description: The `name` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                       namespace:
-                                        description: The namespace of a MonitoringAlertPolicy
+                                        description: The `namespace` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                     type: object
@@ -4201,12 +4204,15 @@ spec:
                                         - external
                                       required:
                                       - name
+                                      - kind
                                     - not:
                                         anyOf:
                                         - required:
                                           - name
                                         - required:
                                           - namespace
+                                        - required:
+                                          - kind
                                       required:
                                       - external
                                     properties:
@@ -6037,16 +6043,16 @@ spec:
                                       - external
                                     properties:
                                       external:
-                                        description: The value of an externally managed
-                                          MonitoringAlertPolicy resource. Should be
-                                          in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                        description: The MonitoringAlertPolicy link
+                                          in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                          when not managed by Config Connector.
                                         type: string
                                       name:
-                                        description: The name of a MonitoringAlertPolicy
+                                        description: The `name` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                       namespace:
-                                        description: The namespace of a MonitoringAlertPolicy
+                                        description: The `namespace` field of a `MonitoringAlertPolicy`
                                           resource.
                                         type: string
                                     type: object
@@ -6082,12 +6088,15 @@ spec:
                                           - external
                                         required:
                                         - name
+                                        - kind
                                       - not:
                                           anyOf:
                                           - required:
                                             - name
                                           - required:
                                             - namespace
+                                          - required:
+                                            - kind
                                         required:
                                         - external
                                       properties:
@@ -6161,10 +6170,6 @@ spec:
                                     description: Optional. A list of alert policies
                                       to filter the incident list by.
                                     items:
-                                      description: MonitoringAlertPolicyRef defines
-                                        the resource reference to MonitoringAlertPolicy,
-                                        which "External" field holds the GCP identifier
-                                        for the KRM object.
                                       oneOf:
                                       - not:
                                           required:
@@ -6181,17 +6186,17 @@ spec:
                                         - external
                                       properties:
                                         external:
-                                          description: The value of an externally
-                                            managed MonitoringAlertPolicy resource.
-                                            Should be in the format "projects/{{projectID}}/alertPolicies/{{alertPolicyID}}".
+                                          description: The MonitoringAlertPolicy link
+                                            in the form "projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]",
+                                            when not managed by Config Connector.
                                           type: string
                                         name:
-                                          description: The name of a MonitoringAlertPolicy
+                                          description: The `name` field of a `MonitoringAlertPolicy`
                                             resource.
                                           type: string
                                         namespace:
-                                          description: The namespace of a MonitoringAlertPolicy
-                                            resource.
+                                          description: The `namespace` field of a
+                                            `MonitoringAlertPolicy` resource.
                                           type: string
                                       type: object
                                     type: array
@@ -6213,12 +6218,15 @@ spec:
                                           - external
                                         required:
                                         - name
+                                        - kind
                                       - not:
                                           anyOf:
                                           - required:
                                             - name
                                           - required:
                                             - namespace
+                                          - required:
+                                            - kind
                                         required:
                                         - external
                                       properties:

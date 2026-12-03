@@ -87,15 +87,15 @@
                               ],
                               "properties": {
                                 "external": {
-                                  "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                  "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                   "type": "string"
                                 },
                                 "name": {
-                                  "description": "The name of a MonitoringAlertPolicy resource.",
+                                  "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 },
                                 "namespace": {
-                                  "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                  "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 }
                               },
@@ -132,7 +132,8 @@
                                 "oneOf": [
                                   {
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "kind"
                                     ],
                                     "not": {
                                       "required": [
@@ -154,6 +155,11 @@
                                         {
                                           "required": [
                                             "namespace"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "kind"
                                           ]
                                         }
                                       ]
@@ -231,7 +237,6 @@
                               "description": "Optional. A list of alert policies to filter the incident list by.",
                               "type": "array",
                               "items": {
-                                "description": "MonitoringAlertPolicyRef defines the resource reference to MonitoringAlertPolicy, which \"External\" field holds the GCP identifier for the KRM object.",
                                 "type": "object",
                                 "oneOf": [
                                   {
@@ -266,15 +271,15 @@
                                 ],
                                 "properties": {
                                   "external": {
-                                    "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                    "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                     "type": "string"
                                   },
                                   "name": {
-                                    "description": "The name of a MonitoringAlertPolicy resource.",
+                                    "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                     "type": "string"
                                   },
                                   "namespace": {
-                                    "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                    "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                     "type": "string"
                                   }
                                 },
@@ -300,7 +305,8 @@
                                 "oneOf": [
                                   {
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "kind"
                                     ],
                                     "not": {
                                       "required": [
@@ -322,6 +328,11 @@
                                         {
                                           "required": [
                                             "namespace"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "kind"
                                           ]
                                         }
                                       ]
@@ -1813,15 +1824,15 @@
                         ],
                         "properties": {
                           "external": {
-                            "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                            "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                             "type": "string"
                           },
                           "name": {
-                            "description": "The name of a MonitoringAlertPolicy resource.",
+                            "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                             "type": "string"
                           },
                           "namespace": {
-                            "description": "The namespace of a MonitoringAlertPolicy resource.",
+                            "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                             "type": "string"
                           }
                         },
@@ -1858,7 +1869,8 @@
                           "oneOf": [
                             {
                               "required": [
-                                "name"
+                                "name",
+                                "kind"
                               ],
                               "not": {
                                 "required": [
@@ -1880,6 +1892,11 @@
                                   {
                                     "required": [
                                       "namespace"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "kind"
                                     ]
                                   }
                                 ]
@@ -1957,7 +1974,6 @@
                         "description": "Optional. A list of alert policies to filter the incident list by.",
                         "type": "array",
                         "items": {
-                          "description": "MonitoringAlertPolicyRef defines the resource reference to MonitoringAlertPolicy, which \"External\" field holds the GCP identifier for the KRM object.",
                           "type": "object",
                           "oneOf": [
                             {
@@ -1992,15 +2008,15 @@
                           ],
                           "properties": {
                             "external": {
-                              "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                              "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                               "type": "string"
                             },
                             "name": {
-                              "description": "The name of a MonitoringAlertPolicy resource.",
+                              "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                               "type": "string"
                             },
                             "namespace": {
-                              "description": "The namespace of a MonitoringAlertPolicy resource.",
+                              "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                               "type": "string"
                             }
                           },
@@ -2026,7 +2042,8 @@
                           "oneOf": [
                             {
                               "required": [
-                                "name"
+                                "name",
+                                "kind"
                               ],
                               "not": {
                                 "required": [
@@ -2048,6 +2065,11 @@
                                   {
                                     "required": [
                                       "namespace"
+                                    ]
+                                  },
+                                  {
+                                    "required": [
+                                      "kind"
                                     ]
                                   }
                                 ]
@@ -3511,15 +3533,15 @@
                             ],
                             "properties": {
                               "external": {
-                                "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                 "type": "string"
                               },
                               "name": {
-                                "description": "The name of a MonitoringAlertPolicy resource.",
+                                "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                 "type": "string"
                               },
                               "namespace": {
-                                "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                 "type": "string"
                               }
                             },
@@ -3556,7 +3578,8 @@
                               "oneOf": [
                                 {
                                   "required": [
-                                    "name"
+                                    "name",
+                                    "kind"
                                   ],
                                   "not": {
                                     "required": [
@@ -3578,6 +3601,11 @@
                                       {
                                         "required": [
                                           "namespace"
+                                        ]
+                                      },
+                                      {
+                                        "required": [
+                                          "kind"
                                         ]
                                       }
                                     ]
@@ -3655,7 +3683,6 @@
                             "description": "Optional. A list of alert policies to filter the incident list by.",
                             "type": "array",
                             "items": {
-                              "description": "MonitoringAlertPolicyRef defines the resource reference to MonitoringAlertPolicy, which \"External\" field holds the GCP identifier for the KRM object.",
                               "type": "object",
                               "oneOf": [
                                 {
@@ -3690,15 +3717,15 @@
                               ],
                               "properties": {
                                 "external": {
-                                  "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                  "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                   "type": "string"
                                 },
                                 "name": {
-                                  "description": "The name of a MonitoringAlertPolicy resource.",
+                                  "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 },
                                 "namespace": {
-                                  "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                  "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 }
                               },
@@ -3724,7 +3751,8 @@
                               "oneOf": [
                                 {
                                   "required": [
-                                    "name"
+                                    "name",
+                                    "kind"
                                   ],
                                   "not": {
                                     "required": [
@@ -3746,6 +3774,11 @@
                                       {
                                         "required": [
                                           "namespace"
+                                        ]
+                                      },
+                                      {
+                                        "required": [
+                                          "kind"
                                         ]
                                       }
                                     ]
@@ -5282,15 +5315,15 @@
                               ],
                               "properties": {
                                 "external": {
-                                  "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                  "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                   "type": "string"
                                 },
                                 "name": {
-                                  "description": "The name of a MonitoringAlertPolicy resource.",
+                                  "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 },
                                 "namespace": {
-                                  "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                  "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                   "type": "string"
                                 }
                               },
@@ -5327,7 +5360,8 @@
                                 "oneOf": [
                                   {
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "kind"
                                     ],
                                     "not": {
                                       "required": [
@@ -5349,6 +5383,11 @@
                                         {
                                           "required": [
                                             "namespace"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "kind"
                                           ]
                                         }
                                       ]
@@ -5426,7 +5465,6 @@
                               "description": "Optional. A list of alert policies to filter the incident list by.",
                               "type": "array",
                               "items": {
-                                "description": "MonitoringAlertPolicyRef defines the resource reference to MonitoringAlertPolicy, which \"External\" field holds the GCP identifier for the KRM object.",
                                 "type": "object",
                                 "oneOf": [
                                   {
@@ -5461,15 +5499,15 @@
                                 ],
                                 "properties": {
                                   "external": {
-                                    "description": "The value of an externally managed MonitoringAlertPolicy resource. Should be in the format \"projects/{{projectID}}/alertPolicies/{{alertPolicyID}}\".",
+                                    "description": "The MonitoringAlertPolicy link in the form \"projects/[PROJECT_ID_OR_NUMBER]/alertPolicies/[ALERT_POLICY_ID]\", when not managed by Config Connector.",
                                     "type": "string"
                                   },
                                   "name": {
-                                    "description": "The name of a MonitoringAlertPolicy resource.",
+                                    "description": "The `name` field of a `MonitoringAlertPolicy` resource.",
                                     "type": "string"
                                   },
                                   "namespace": {
-                                    "description": "The namespace of a MonitoringAlertPolicy resource.",
+                                    "description": "The `namespace` field of a `MonitoringAlertPolicy` resource.",
                                     "type": "string"
                                   }
                                 },
@@ -5495,7 +5533,8 @@
                                 "oneOf": [
                                   {
                                     "required": [
-                                      "name"
+                                      "name",
+                                      "kind"
                                     ],
                                     "not": {
                                       "required": [
@@ -5517,6 +5556,11 @@
                                         {
                                           "required": [
                                             "namespace"
+                                          ]
+                                        },
+                                        {
+                                          "required": [
+                                            "kind"
                                           ]
                                         }
                                       ]
