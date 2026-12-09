@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 91.35% | 4150 | 11014 | 83 |
+| 91.20% | 4157 | 11023 | 83 |
 
 ### Missing Schemas
 
@@ -519,6 +519,13 @@ This page lists missing CRD validation schemas that are present in alternative c
 | --- | --- |
 | nodereadinessrule | v1alpha1 |
 
+| renovate-operator.mogenius.com | |
+| --- | --- |
+| clusterrenovatejobtemplate | v1alpha1 |
+| githubappinstallationset | v1alpha1 |
+| renovatejobtemplate | v1alpha1 |
+| renovateproject | v1alpha1 |
+
 | repo-manager.pulpproject.org | |
 | --- | --- |
 | pulp | v1 |
@@ -562,6 +569,12 @@ This page lists missing CRD validation schemas that are present in alternative c
 | integrationsource | v1alpha1 |
 | pingsource | v1, v1beta2 |
 | sinkbinding | v1 |
+
+| stunner.l7mp.io | |
+| --- | --- |
+| siptrunk | v1alpha1 |
+| tcproute | v1 |
+| turnroute | v1 |
 
 | tempo.grafana.com | |
 | --- | --- |
