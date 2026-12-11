@@ -481,7 +481,9 @@
                 "type": "string"
               },
               "port": {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 65535,
+                "minimum": 1
               },
               "protocol": {
                 "type": "string"
@@ -504,7 +506,9 @@
                 "type": "string"
               },
               "port": {
-                "type": "integer"
+                "type": "integer",
+                "maximum": 65535,
+                "minimum": 1
               },
               "protocol": {
                 "type": "string"
