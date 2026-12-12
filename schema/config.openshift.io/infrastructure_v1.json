@@ -2241,6 +2241,13 @@
                     }
                   ]
                 },
+                "maxAllowedAddressPairs": {
+                  "description": "maxAllowedAddressPairs is the maximum number of allowed address pairs per\nNeutron port that the cluster currently uses, for example when calculating\nEgress IP capacity for nodes.\nIt reflects the value of spec.platformSpec.openstack.maxAllowedAddressPairs\nonce the platform has observed it.\nWhen set, the value is between 1 and 2,147,483,647 inclusive.\nWhen omitted, no value has been configured and the platform default is used.\nThe default is subject to change over time and currently matches Neutron's default of 10.",
+                  "type": "integer",
+                  "format": "int32",
+                  "maximum": 2147483647,
+                  "minimum": 1
+                },
                 "nodeDNSIP": {
                   "description": "nodeDNSIP is the IP address for the internal DNS used by the\nnodes. Unlike the one managed by the DNS operator, `NodeDNSIP`\nprovides name resolution for the nodes themselves. There is no DNS-as-a-service for\nOpenStack deployments. In order to minimize necessary changes to the\ndatacenter DNS, a DNS service is hosted as a static pod to serve those hostnames\nto the nodes in the cluster.",
                   "type": "string"
