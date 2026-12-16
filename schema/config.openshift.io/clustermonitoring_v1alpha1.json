@@ -3437,7 +3437,7 @@
                     ]
                   },
                   "writeRelabelConfigs": {
-                    "description": "writeRelabelConfigs is a list of relabeling rules to apply before sending data to the remote endpoint.\nWhen omitted, no relabeling is performed and all metrics are sent as-is.\nMinimum of 1 and maximum of 10 relabeling rules can be specified.\nEach rule must have a unique name.",
+                    "description": "writeRelabelConfigs is a list of relabeling rules to apply before sending data to the remote endpoint.\nWhen omitted, no relabeling is performed and all metrics are sent as-is.\nMinimum of 1 and maximum of 10 relabeling rules can be specified.\nRules are applied in the order they are listed.",
                     "type": "array",
                     "maxItems": 10,
                     "minItems": 1,
@@ -3445,8 +3445,7 @@
                       "description": "RelabelConfig represents a relabeling rule.",
                       "type": "object",
                       "required": [
-                        "action",
-                        "name"
+                        "action"
                       ],
                       "properties": {
                         "action": {
@@ -3633,18 +3632,6 @@
                             }
                           ]
                         },
-                        "name": {
-                          "description": "name is a unique identifier for this relabel configuration.\nMust contain only alphanumeric characters, hyphens, and underscores.\nMust be between 1 and 63 characters in length.",
-                          "type": "string",
-                          "maxLength": 63,
-                          "minLength": 1,
-                          "x-kubernetes-validations": [
-                            {
-                              "rule": "self.matches('^[a-zA-Z0-9_-]+$')",
-                              "message": "must contain only alphanumeric characters, hyphens, and underscores"
-                            }
-                          ]
-                        },
                         "regex": {
                           "description": "regex is the regular expression to match against the concatenated source label values.\nMust be a valid RE2 regular expression (https://github.com/google/re2/wiki/Syntax).\nWhen omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time.\nThe default value is \"(.*)\" to match everything.\nMust be between 1 and 8192 characters in length when specified.",
                           "type": "string",
@@ -3672,10 +3659,7 @@
                       },
                       "additionalProperties": false
                     },
-                    "x-kubernetes-list-map-keys": [
-                      "name"
-                    ],
-                    "x-kubernetes-list-type": "map"
+                    "x-kubernetes-list-type": "atomic"
                   }
                 },
                 "additionalProperties": false

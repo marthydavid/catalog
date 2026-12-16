@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 91.20% | 4157 | 11236 | 83 |
+| 91.17% | 4158 | 11237 | 83 |
 
 ### Missing Schemas
 
@@ -241,6 +241,10 @@ This page lists missing CRD validation schemas that are present in alternative c
 | garagekey | v1alpha1, v1beta1 |
 | garagenode | v1alpha1, v1beta1 |
 | garagereferencegrant | v1beta1 |
+
+| gateway.elbproxy.aws | |
+| --- | --- |
+| elbproxyconfiguration | v1alpha1 |
 
 | gateway.kgateway.dev | |
 | --- | --- |

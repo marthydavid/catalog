@@ -17,14 +17,14 @@
       "type": "object"
     },
     "spec": {
-      "description": "spec is the required desired configuration of the signing certificate.",
+      "description": "spec is the observed configuration of the signing certificate.",
       "type": "object",
       "required": [
         "signingCertificateDefinition"
       ],
       "properties": {
         "algorithm": {
-          "description": "algorithm specifies the desired algorithm for the signing certificate.\nIt is optional. When omitted, no algorithm is specified.\nWhen set, must not be empty and must not exceed 256 characters in length.",
+          "description": "algorithm specifies the observed algorithm for the signing certificate.\nIt is optional. When omitted, no algorithm is specified.\nWhen set, must not be empty and must not exceed 256 characters in length.",
           "type": "string",
           "maxLength": 256,
           "minLength": 1

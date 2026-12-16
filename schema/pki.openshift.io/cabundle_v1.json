@@ -17,7 +17,7 @@
       "type": "object"
     },
     "spec": {
-      "description": "spec is the required desired configuration of the certificate authority bundle.\nspec is immutable.",
+      "description": "spec is the required observed configuration of the certificate authority bundle.\nspec is immutable.",
       "type": "object",
       "required": [
         "caBundleDefinition"

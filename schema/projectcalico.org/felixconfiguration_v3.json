@@ -299,13 +299,13 @@
           "description": "BPFMapSizeConntrack sets the size for the conntrack map.  This map must be large enough to hold\nan entry for each active connection.  Warning: changing the size of the conntrack map can cause disruption.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizeConntrackCleanupQueue": {
           "description": "BPFMapSizeConntrackCleanupQueue sets the size for the map used to hold NAT conntrack entries that are queued\nfor cleanup.  This should be big enough to hold all the NAT entries that expire within one cleanup interval.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizeConntrackScaling": {
           "description": "BPFMapSizeConntrackScaling controls whether and how we scale the conntrack map size depending\non its usage. 'Disabled' stops the map from growing; a map that already grew keeps its size.\n'DoubleIfFull' doubles the size of an IP family's map when it is more than 80% full\nafter cleanups. [Default: DoubleIfFull]",
@@ -316,43 +316,50 @@
           "description": "BPFMapSizeIPSets sets the size for ipsets map.  The IP sets map must be large enough to hold an entry\nfor each endpoint matched by every selector in the source/destination matches in network policy.  Selectors\nsuch as \"all()\" can result in large numbers of entries (one entry per endpoint in that case).",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizeIfState": {
           "description": "BPFMapSizeIfState sets the size for ifstate map.  The ifstate map must be large enough to hold an entry\nfor each device (host + workloads) on a host.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 128
         },
         "bpfMapSizeNATAffinity": {
           "description": "BPFMapSizeNATAffinity sets the size of the BPF map that stores the affinity of a connection (for services that\nenable that feature.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizeNATBackend": {
           "description": "BPFMapSizeNATBackend sets the size for NAT back end map.\nThis is the total number of endpoints. This is mostly\nmore than the size of the number of services.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizeNATFrontend": {
           "description": "BPFMapSizeNATFrontend sets the size for NAT front end map.\nFrontendMap should be large enough to hold an entry for each nodeport,\nexternal IP and each port in each service.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfMapSizePerCpuConntrack": {
           "description": "BPFMapSizePerCPUConntrack determines the size of conntrack map based on the number of CPUs. If set to a\nnon-zero value, overrides BPFMapSizeConntrack with `BPFMapSizePerCPUConntrack * (Number of CPUs)`.\nThis map must be large enough to hold an entry for each active connection.  Warning: changing the size of the\nconntrack map can cause disruption.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 0
+          "minimum": 0,
+          "x-kubernetes-validations": [
+            {
+              "rule": "self == 0 || self \u003e= 1024",
+              "message": "must be 0 (disabled) or at least 1024",
+              "reason": "FieldValueInvalid"
+            }
+          ]
         },
         "bpfMapSizeRoute": {
           "description": "BPFMapSizeRoute sets the size for the routes map.  The routes map should be large enough\nto hold one entry per workload and a handful of entries per host (enough to cover its own IPs and\ntunnel IPs).",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "bpfOverlayHostSourceIP": {
           "description": "BPFOverlayHostSourceIP controls the source IP that Felix uses in BPF mode for host-networked\n(node-originated) traffic egressing over an IPIP/VXLAN overlay tunnel.  \"TunnelAddress\" (the default)\nassigns an IP address to the overlay tunnel device and uses it as the source, preserving the behaviour\nof clusters upgraded from earlier releases.  \"HostAddress\" uses the node's own IP directly and does not\nassign a tunnel device IP.  This option has no effect on WireGuard tunnels, which always use a tunnel\ndevice IP.  [Default: TunnelAddress]",
@@ -1006,7 +1013,7 @@
           "description": "MaxIpsetSize is the maximum number of IP addresses that can be stored in an IP set. Not applicable\nif using the nftables backend.",
           "type": "integer",
           "maximum": 4294967295,
-          "minimum": 1
+          "minimum": 1024
         },
         "metadataAddr": {
           "description": "MetadataAddr is the IP address or domain name of the server that can answer VM queries for\ncloud-init metadata. In OpenStack, this corresponds to the machine running nova-api (or in\nUbuntu, nova-api-metadata). A value of none (case-insensitive) means that Felix should not\nset up any NAT rule for the metadata path. [Default: 127.0.0.1]",
@@ -1419,10 +1426,10 @@
           "minimum": 0
         },
         "vxlanVNI": {
-          "description": "VXLANVNI is the VXLAN VNI to use for VXLAN traffic.  You may need to change this if the default value is\nin use on your system. [Default: 4096]",
+          "description": "VXLANVNI is the VXLAN VNI to use for VXLAN traffic.  You may need to change this if the default value is\nin use on your system. In eBPF mode, VNI 13242816 is reserved for NodePort forwarding. [Default: 4096]",
           "type": "integer",
           "maximum": 16777215,
-          "minimum": 0
+          "minimum": 1
         },
         "windowsManageFirewallRules": {
           "description": "WindowsManageFirewallRules configures whether or not Felix will program Windows Firewall rules (to allow inbound access to its own metrics ports). [Default: Disabled]",
