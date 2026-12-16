@@ -538,17 +538,26 @@
           ]
         },
         "failsafeInboundHostPorts": {
-          "description": "FailsafeInboundHostPorts is a list of ProtoPort struct objects including UDP/TCP/SCTP ports and CIDRs that Felix will\nallow incoming traffic to host endpoints on irrespective of the security policy. This is useful to avoid accidentally\ncutting off a host with incorrect configuration. For backwards compatibility, if the protocol is not specified,\nit defaults to \"tcp\". If a CIDR is not specified, it will allow traffic from all addresses. To disable all inbound host ports,\nuse the value \"[]\". The default value allows ssh access, DHCP, BGP, etcd and the Kubernetes API.\n[Default: tcp:22, udp:68, tcp:179, tcp:2379, tcp:2380, tcp:5473, tcp:6443, tcp:6666, tcp:6667 ]",
+          "description": "FailsafeInboundHostPorts is a list of ProtoPort struct objects including UDP/TCP ports and CIDRs that Felix will\nallow incoming traffic to host endpoints on irrespective of the security policy. This is useful to avoid accidentally\ncutting off a host with incorrect configuration. For backwards compatibility, if the protocol is not specified,\nit defaults to \"tcp\". If a CIDR is not specified, it will allow traffic from all addresses. To disable all inbound host ports,\nuse the value \"[]\". The default value allows ssh access, DHCP, BGP, etcd and the Kubernetes API.\n[Default: tcp:22, udp:68, tcp:179, tcp:2379, tcp:2380, tcp:5473, tcp:6443, tcp:6666, tcp:6667 ]",
           "type": "array",
+          "maxItems": 1000,
           "items": {
-            "description": "ProtoPort is combination of protocol, port, and CIDR. Protocol and port must be specified.",
+            "description": "ProtoPort is combination of protocol, port, and CIDR. Port must be specified.",
             "type": "object",
             "required": [
               "port"
             ],
             "properties": {
               "net": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 49,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "size(self) == 0 || isCIDR(self) || isIP(self)",
+                    "message": "net must be an IP address or CIDR",
+                    "reason": "FieldValueInvalid"
+                  }
+                ]
               },
               "port": {
                 "type": "integer",
@@ -556,24 +565,42 @@
                 "minimum": 1
               },
               "protocol": {
-                "type": "string"
+                "description": "Protocol is TCP or UDP, matched case-insensitively. Defaults to TCP if not specified.",
+                "type": "string",
+                "maxLength": 16,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "size(self) == 0 || self.lowerAscii() in ['tcp', 'udp']",
+                    "message": "protocol must be TCP or UDP",
+                    "reason": "FieldValueInvalid"
+                  }
+                ]
               }
             },
             "additionalProperties": false
           }
         },
         "failsafeOutboundHostPorts": {
-          "description": "FailsafeOutboundHostPorts is a list of PortProto struct objects including UDP/TCP/SCTP ports and CIDRs that Felix\nwill allow outgoing traffic from host endpoints to irrespective of the security policy. This is useful to avoid accidentally\ncutting off a host with incorrect configuration. For backwards compatibility, if the protocol is not specified, it defaults\nto \"tcp\". If a CIDR is not specified, it will allow traffic from all addresses. To disable all outbound host ports,\nuse the value \"[]\". The default value opens etcd's standard ports to ensure that Felix does not get cut off from etcd\nas well as allowing DHCP, DNS, BGP and the Kubernetes API.\n[Default: udp:53, udp:67, tcp:179, tcp:2379, tcp:2380, tcp:5473, tcp:6443, tcp:6666, tcp:6667 ]",
+          "description": "FailsafeOutboundHostPorts is a list of PortProto struct objects including UDP/TCP ports and CIDRs that Felix\nwill allow outgoing traffic from host endpoints to irrespective of the security policy. This is useful to avoid accidentally\ncutting off a host with incorrect configuration. For backwards compatibility, if the protocol is not specified, it defaults\nto \"tcp\". If a CIDR is not specified, it will allow traffic from all addresses. To disable all outbound host ports,\nuse the value \"[]\". The default value opens etcd's standard ports to ensure that Felix does not get cut off from etcd\nas well as allowing DHCP, DNS, BGP and the Kubernetes API.\n[Default: udp:53, udp:67, tcp:179, tcp:2379, tcp:2380, tcp:5473, tcp:6443, tcp:6666, tcp:6667 ]",
           "type": "array",
+          "maxItems": 1000,
           "items": {
-            "description": "ProtoPort is combination of protocol, port, and CIDR. Protocol and port must be specified.",
+            "description": "ProtoPort is combination of protocol, port, and CIDR. Port must be specified.",
             "type": "object",
             "required": [
               "port"
             ],
             "properties": {
               "net": {
-                "type": "string"
+                "type": "string",
+                "maxLength": 49,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "size(self) == 0 || isCIDR(self) || isIP(self)",
+                    "message": "net must be an IP address or CIDR",
+                    "reason": "FieldValueInvalid"
+                  }
+                ]
               },
               "port": {
                 "type": "integer",
@@ -581,7 +608,16 @@
                 "minimum": 1
               },
               "protocol": {
-                "type": "string"
+                "description": "Protocol is TCP or UDP, matched case-insensitively. Defaults to TCP if not specified.",
+                "type": "string",
+                "maxLength": 16,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "size(self) == 0 || self.lowerAscii() in ['tcp', 'udp']",
+                    "message": "protocol must be TCP or UDP",
+                    "reason": "FieldValueInvalid"
+                  }
+                ]
               }
             },
             "additionalProperties": false
