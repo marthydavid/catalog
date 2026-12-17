@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 91.17% | 4158 | 11237 | 83 |
+| 84.40% | 4576 | 11239 | 83 |
 
 ### Missing Schemas
 
@@ -19,6 +19,10 @@ This page lists missing CRD validation schemas that are present in alternative c
 | agentgatewaymodel | v1alpha1 |
 | agentgatewayparameters | v1alpha1 |
 | agentgatewaypolicy | v1alpha1 |
+
+| agentregistry.cnrm.cloud.google.com | |
+| --- | --- |
+| agentregistrybinding | v1alpha1 |
 
 | agents.x-k8s.io | |
 | --- | --- |
@@ -33,6 +37,24 @@ This page lists missing CRD validation schemas that are present in alternative c
 | mcproute | v1alpha1, v1beta1 |
 | quotapolicy | v1alpha1 |
 
+| aiplatform.cnrm.cloud.google.com | |
+| --- | --- |
+| aiplatformcustomjob | v1alpha1 |
+| aiplatformfeatureview | v1alpha1 |
+| aiplatformhyperparametertuningjob | v1alpha1 |
+| aiplatformmodelmonitor | v1alpha1 |
+| aiplatformnotebookruntimetemplate | v1alpha1 |
+| aiplatformonlineevaluator | v1alpha1 |
+| aiplatformpersistentresource | v1alpha1 |
+| aiplatformreasoningengine | v1alpha1 |
+| aiplatformschedule | v1alpha1 |
+| aiplatformspecialistpool | v1alpha1 |
+| vertexaifeatureonlinestore | v1alpha1 |
+| vertexaipipelinejob | v1alpha1 |
+| vertexaistudy | v1alpha1 |
+| vertexaitrainingpipeline | v1alpha1 |
+| vertexaituningjob | v1alpha1 |
+
 | alb.networking.azure.io | |
 | --- | --- |
 | applicationloadbalancer | v1 |
@@ -43,6 +65,43 @@ This page lists missing CRD validation schemas that are present in alternative c
 | ingressextension | v1 |
 | routepolicy | v1 |
 | webapplicationfirewallpolicy | v1 |
+
+| apigee.cnrm.cloud.google.com | |
+| --- | --- |
+| apigeeapiproduct | v1alpha1 |
+
+| apigeeregistry.cnrm.cloud.google.com | |
+| --- | --- |
+| apigeeregistryapi | v1alpha1 |
+| apigeeregistryapideployment | v1alpha1 |
+| apigeeregistryapispec | v1alpha1 |
+| apigeeregistryartifact | v1alpha1 |
+| apigeeregistryinstance | v1alpha1 |
+
+| apihub.cnrm.cloud.google.com | |
+| --- | --- |
+| apihubapi | v1alpha1 |
+| apihubattribute | v1alpha1 |
+| apihubcuration | v1alpha1 |
+| apihubdependency | v1alpha1 |
+| apihubdeployment | v1alpha1 |
+| apihubexternalapi | v1alpha1 |
+| apihubinstance | v1alpha1 |
+| apihubplugin | v1alpha1 |
+| apihubplugininstance | v1alpha1 |
+| apihubruntimeprojectattachment | v1alpha1 |
+| apihubspec | v1alpha1 |
+| apihubversion | v1alpha1 |
+
+| apphub.cnrm.cloud.google.com | |
+| --- | --- |
+| apphubservice | v1alpha1 |
+| apphubserviceprojectattachment | v1alpha1 |
+| apphubworkload | v1alpha1 |
+
+| appoptimize.cnrm.cloud.google.com | |
+| --- | --- |
+| appoptimizereport | v1alpha1 |
 
 | apps.gitlab.com | |
 | --- | --- |
@@ -64,6 +123,10 @@ This page lists missing CRD validation schemas that are present in alternative c
 | --- | --- |
 | auditpolicy | v1 |
 
+| automl.cnrm.cloud.google.com | |
+| --- | --- |
+| automldataset | v1alpha1 |
+
 | autoscaling.internal.knative.dev | |
 | --- | --- |
 | metric | v1alpha1 |
@@ -76,6 +139,39 @@ This page lists missing CRD validation schemas that are present in alternative c
 | metricssource | v1 |
 | resourcepolicy | v1 |
 | workloadprofile | v1 |
+
+| batch.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudbatchresourceallowance | v1alpha1 |
+
+| beyondcorp.cnrm.cloud.google.com | |
+| --- | --- |
+| beyondcorpclientconnectorservice | v1alpha1 |
+
+| bigqueryanalyticshub.cnrm.cloud.google.com | |
+| --- | --- |
+| bigqueryanalyticshubquerytemplate | v1alpha1 |
+
+| bigquerymigration.cnrm.cloud.google.com | |
+| --- | --- |
+| bigquerymigrationmigrationworkflow | v1alpha1 |
+
+| bigqueryreservation.cnrm.cloud.google.com | |
+| --- | --- |
+| bigqueryreservationreservationgroup | v1alpha1 |
+
+| bigtable.cnrm.cloud.google.com | |
+| --- | --- |
+| bigtablememorylayer | v1alpha1 |
+| bigtableschemabundle | v1alpha1 |
+
+| binaryauthorization.cnrm.cloud.google.com | |
+| --- | --- |
+| binaryauthorizationplatformpolicy | v1alpha1 |
+
+| blockchainnodeengine.cnrm.cloud.google.com | |
+| --- | --- |
+| blockchainnodeengineblockchainnode | v1alpha1 |
 
 | caching.internal.knative.dev | |
 | --- | --- |
@@ -92,9 +188,70 @@ This page lists missing CRD validation schemas that are present in alternative c
 | clusterrepo | v1 |
 | uiplugin | v1 |
 
+| certificatemanager.cnrm.cloud.google.com | |
+| --- | --- |
+| certificatemanagertrustconfig | v1alpha1 |
+
+| ces.cnrm.cloud.google.com | |
+| --- | --- |
+| cesagent | v1alpha1 |
+| cesapp | v1alpha1 |
+
+| chronicle.cnrm.cloud.google.com | |
+| --- | --- |
+| chronicledataaccesslabel | v1alpha1 |
+| chronicledataaccessscope | v1alpha1 |
+| chronicledatatable | v1alpha1 |
+| chroniclefindingsrefinement | v1alpha1 |
+| chroniclenativedashboard | v1alpha1 |
+| chroniclereferencelist | v1alpha1 |
+| chroniclerule | v1alpha1 |
+| chroniclewatchlist | v1alpha1 |
+
 | cloud.google.com | |
 | --- | --- |
 | computeclass | v1 |
+
+| cloudbuild.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudbuildconnection | v1alpha1 |
+
+| cloudchannel.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudchannelchannelpartnerlink | v1alpha1 |
+| cloudchannelchannelpartnerrepricingconfig | v1alpha1 |
+| cloudchannelcustomer | v1alpha1 |
+| cloudchannelcustomerrepricingconfig | v1alpha1 |
+
+| cloudcontrolspartner.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudcontrolspartnercustomer | v1alpha1 |
+
+| clouddeploy.cnrm.cloud.google.com | |
+| --- | --- |
+| clouddeployautomation | v1alpha1 |
+| clouddeploycustomtargettype | v1alpha1 |
+| clouddeploytarget | v1alpha1 |
+
+| cloudnumberregistry.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudnumberregistryipamadminscope | v1alpha1 |
+| cloudnumberregistryregistrybook | v1alpha1 |
+
+| cloudsecuritycompliance.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudsecuritycompliancecloudcontrol | v1alpha1 |
+| cloudsecuritycomplianceframework | v1alpha1 |
+| cloudsecuritycomplianceframeworkdeployment | v1alpha1 |
+
+| cloudsupport.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudsupportsupporteventsubscription | v1alpha1 |
+
+| cloudtalentsolution.cnrm.cloud.google.com | |
+| --- | --- |
+| cloudtalentsolutioncompany | v1alpha1 |
+| cloudtalentsolutiontenant | v1alpha1 |
 
 | cluster.x-k8s.io | |
 | --- | --- |
@@ -108,9 +265,19 @@ This page lists missing CRD validation schemas that are present in alternative c
 | --- | --- |
 | userpool | v1alpha1 |
 
+| commerceproducer.cnrm.cloud.google.com | |
+| --- | --- |
+| commerceproducerprivateoffer | v1alpha1 |
+
+| composer.cnrm.cloud.google.com | |
+| --- | --- |
+| composeruserworkloadsconfigmap | v1alpha1 |
+| composeruserworkloadssecret | v1alpha1 |
+
 | compute.cnrm.cloud.google.com | |
 | --- | --- |
 | computeclass | v1 |
+| computefuturereservation | v1alpha1 |
 
 | compute.coreweave.com | |
 | --- | --- |
@@ -124,6 +291,16 @@ This page lists missing CRD validation schemas that are present in alternative c
 | clusterreport | v1beta1 |
 | clustersummary | v1beta1 |
 | profile | v1beta1 |
+
+| configdelivery.cnrm.cloud.google.com | |
+| --- | --- |
+| configdeliveryfleetpackage | v1alpha1 |
+| configdeliveryrelease | v1alpha1 |
+| configdeliveryvariant | v1alpha1 |
+
+| configdeployment.cnrm.cloud.google.com | |
+| --- | --- |
+| configdeploymentgroup | v1alpha1 |
 
 | configuration.konghq.com | |
 | --- | --- |
@@ -143,6 +320,26 @@ This page lists missing CRD validation schemas that are present in alternative c
 | kongsni | v1alpha1 |
 | kongtarget | v1alpha1 |
 | kongupstream | v1alpha1 |
+
+| connectors.cnrm.cloud.google.com | |
+| --- | --- |
+| connectorsconnection | v1alpha1 |
+
+| contactcenterinsights.cnrm.cloud.google.com | |
+| --- | --- |
+| ccinsightsanalysisrule | v1alpha1 |
+| ccinsightsconversation | v1alpha1 |
+| ccinsightsissuemodel | v1alpha1 |
+| ccinsightsphrasematcher | v1alpha1 |
+| ccinsightsqaquestion | v1alpha1 |
+| ccinsightsqascorecard | v1alpha1 |
+| ccinsightsview | v1alpha1 |
+
+| contentwarehouse.cnrm.cloud.google.com | |
+| --- | --- |
+| contentwarehousedocument | v1alpha1 |
+| contentwarehouseruleset | v1alpha1 |
+| contentwarehousesynonymset | v1alpha1 |
 
 | controlplane.cluster.x-k8s.io | |
 | --- | --- |
@@ -193,13 +390,115 @@ This page lists missing CRD validation schemas that are present in alternative c
 | datadoginstrumentation | v1alpha1 |
 | datadogpodautoscalerclusterprofile | v1alpha2 |
 
+| dataform.cnrm.cloud.google.com | |
+| --- | --- |
+| dataformfolder | v1alpha1 |
+| dataformreleaseconfig | v1alpha1 |
+| dataformteamfolder | v1alpha1 |
+| dataformworkflowconfig | v1alpha1 |
+| dataformworkspace | v1alpha1 |
+
+| datalabeling.cnrm.cloud.google.com | |
+| --- | --- |
+| datalabelingannotationspecset | v1alpha1 |
+| datalabelingevaluationjob | v1alpha1 |
+| datalabelinginstruction | v1alpha1 |
+
+| datalineage.cnrm.cloud.google.com | |
+| --- | --- |
+| datalineageprocess | v1alpha1 |
+
+| datamigration.cnrm.cloud.google.com | |
+| --- | --- |
+| databasemigrationconversionworkspace | v1alpha1 |
+| databasemigrationmigrationjob | v1alpha1 |
+| databasemigrationprivateconnection | v1alpha1 |
+| datamigrationconnectionprofile | v1alpha1 |
+| datamigrationmappingrule | v1alpha1 |
+
+| dataplex.cnrm.cloud.google.com | |
+| --- | --- |
+| dataplexaspecttype | v1alpha1 |
+| dataplexasset | v1alpha1 |
+| dataplexcontent | v1alpha1 |
+| dataplexdataasset | v1alpha1 |
+| dataplexdataattribute | v1alpha1 |
+| dataplexdataattributebinding | v1alpha1 |
+| dataplexdataproduct | v1alpha1 |
+| dataplexdatascan | v1alpha1 |
+| dataplexdatataxonomy | v1alpha1 |
+| dataplexencryptionconfig | v1alpha1 |
+| dataplexentity | v1alpha1 |
+| dataplexentry | v1alpha1 |
+| dataplexentrylink | v1alpha1 |
+| dataplexenvironment | v1alpha1 |
+| dataplexglossary | v1alpha1 |
+| dataplexglossarycategory | v1alpha1 |
+| dataplexglossaryterm | v1alpha1 |
+| dataplexmetadatafeed | v1alpha1 |
+| dataplexmetadatajob | v1alpha1 |
+
+| dataproc.cnrm.cloud.google.com | |
+| --- | --- |
+| dataprocsession | v1alpha1 |
+| dataprocsessiontemplate | v1alpha1 |
+
+| developerconnect.cnrm.cloud.google.com | |
+| --- | --- |
+| devconnectaccountconnector | v1alpha1 |
+| devconnectconnection | v1alpha1 |
+| devconnectinsightsconfig | v1alpha1 |
+| developerconnectgitrepositorylink | v1alpha1 |
+
+| devicestreaming.cnrm.cloud.google.com | |
+| --- | --- |
+| devicestreamingsession | v1alpha1 |
+
+| dialogflow.cnrm.cloud.google.com | |
+| --- | --- |
+| dialogflowconversationdataset | v1alpha1 |
+| dialogflowconversationmodel | v1alpha1 |
+| dialogflowenvironment | v1alpha1 |
+| dialogflowflow | v1alpha1 |
+| dialogflowgenerator | v1alpha1 |
+| dialogflowknowledgebase | v1alpha1 |
+| dialogflowpage | v1alpha1 |
+| dialogflowplaybook | v1alpha1 |
+| dialogflowsecuritysettings | v1alpha1 |
+| dialogflowsiptrunk | v1alpha1 |
+| dialogflowtransitionroutegroup | v1alpha1 |
+| dialogflowwebhook | v1alpha1 |
+
+| discoveryengine.cnrm.cloud.google.com | |
+| --- | --- |
+| discoveryenginecontrol | v1alpha1 |
+| discoveryengineconversation | v1alpha1 |
+| discoveryengineidentitymappingstore | v1alpha1 |
+| discoveryenginelicenseconfig | v1alpha1 |
+| discoveryenginesamplequeryset | v1alpha1 |
+| discoveryengineschema | v1alpha1 |
+| discoveryengineservingconfig | v1alpha1 |
+| discoveryenginesession | v1alpha1 |
+| discoveryenginesitemap | v1alpha1 |
+| discoveryengineuserstore | v1alpha1 |
+
 | distro.eks.amazonaws.com | |
 | --- | --- |
 | release | v1alpha1 |
 
+| dlp.cnrm.cloud.google.com | |
+| --- | --- |
+| dlpconnection | v1alpha1 |
+| dlpdiscoveryconfig | v1alpha1 |
+
 | dsql.services.k8s.aws | |
 | --- | --- |
 | cluster | v1alpha1 |
+
+| edgenetwork.cnrm.cloud.google.com | |
+| --- | --- |
+| edgenetworkinterconnectattachment | v1alpha1 |
+| edgenetworkrouter | v1alpha1 |
 
 | eks.amazonaws.com | |
 | --- | --- |
@@ -207,6 +506,14 @@ This page lists missing CRD validation schemas that are present in alternative c
 | nodeclass | v1 |
 | nodediagnostic | v1alpha1 |
 | targetgroupbinding | v1 |
+
+| eventarc.cnrm.cloud.google.com | |
+| --- | --- |
+| eventarcchannelconnection | v1alpha1 |
+| eventarcenrollment | v1alpha1 |
+| eventarcgoogleapisource | v1alpha1 |
+| eventarcmessagebus | v1alpha1 |
+| eventarcpipeline | v1alpha1 |
 
 | eventing.knative.dev | |
 | --- | --- |
@@ -222,6 +529,15 @@ This page lists missing CRD validation schemas that are present in alternative c
 | sandboxclaim | v1beta1 |
 | sandboxtemplate | v1beta1 |
 | sandboxwarmpool | v1beta1 |
+
+| financialservices.cnrm.cloud.google.com | |
+| --- | --- |
+| financialservicesbacktestresult | v1alpha1 |
+| financialservicesdataset | v1alpha1 |
+| financialservicesengineconfig | v1alpha1 |
+| financialservicesinstance | v1alpha1 |
+| financialservicesmodel | v1alpha1 |
+| financialservicespredictionresult | v1alpha1 |
 
 | fleet.cattle.io | |
 | --- | --- |
@@ -271,12 +587,44 @@ This page lists missing CRD validation schemas that are present in alternative c
 | upstreamsettingspolicy | v1alpha1 |
 | wafpolicy | v1alpha1 |
 
+| geminidataanalytics.cnrm.cloud.google.com | |
+| --- | --- |
+| geminidataanalyticsconversation | v1alpha1 |
+
+| gkebackup.cnrm.cloud.google.com | |
+| --- | --- |
+| gkebackupbackupchannel | v1alpha1 |
+| gkebackuprestorechannel | v1alpha1 |
+
+| gkehub.cnrm.cloud.google.com | |
+| --- | --- |
+| gkehubfleet | v1alpha1 |
+| gkehubmembershipbinding | v1alpha1 |
+| gkehubnamespace | v1alpha1 |
+| gkehubscope | v1alpha1 |
+| gkehubscoperbacrolebinding | v1alpha1 |
+
+| gkemulticloud.cnrm.cloud.google.com | |
+| --- | --- |
+| gkemulticloudattachedcluster | v1alpha1 |
+| gkemulticloudawsnodepool | v1alpha1 |
+| gkemulticloudazureclient | v1alpha1 |
+| gkemulticloudazurenodepool | v1alpha1 |
+
+| grafeas.cnrm.cloud.google.com | |
+| --- | --- |
+| grafeasnote | v1alpha1 |
+
 | gravitee.io | |
 | --- | --- |
 | dictionary | v1alpha1 |
 | documentation | v1alpha1 |
 | portal | v1alpha1 |
 | portallisting | v1alpha1 |
+
+| gsuiteaddons.cnrm.cloud.google.com | |
+| --- | --- |
+| gsuiteaddonsdeployment | v1alpha1 |
 
 | helm.toolkit.fluxcd.io | |
 | --- | --- |
@@ -291,6 +639,19 @@ This page lists missing CRD validation schemas that are present in alternative c
 | --- | --- |
 | httpscaledobject | v1alpha1 |
 | interceptorroute | v1beta1 |
+
+| hypercomputecluster.cnrm.cloud.google.com | |
+| --- | --- |
+| hypercomputeclustercluster | v1alpha1 |
+
+| iam.cnrm.cloud.google.com | |
+| --- | --- |
+| iamaccesspolicy | v1alpha1 |
+| iamprincipalaccessboundarypolicy | v1alpha1 |
+
+| iap.cnrm.cloud.google.com | |
+| --- | --- |
+| iaptunneldestgroup | v1alpha1 |
 
 | infrastructure.cluster.x-k8s.io | |
 | --- | --- |
@@ -339,6 +700,10 @@ This page lists missing CRD validation schemas that are present in alternative c
 | --- | --- |
 | providerconfig | v1beta1 |
 
+| kms.cnrm.cloud.google.com | |
+| --- | --- |
+| kmsekmconnection | v1alpha1 |
+
 | kubefledged.io | |
 | --- | --- |
 | imagecache | v1alpha2 |
@@ -373,6 +738,28 @@ This page lists missing CRD validation schemas that are present in alternative c
 | sveltoscluster | v1beta1 |
 | techsupport | v1beta1 |
 
+| licensemanager.cnrm.cloud.google.com | |
+| --- | --- |
+| licensemanagerconfiguration | v1alpha1 |
+
+| livestream.cnrm.cloud.google.com | |
+| --- | --- |
+| livestreamasset | v1alpha1 |
+| livestreamchannel | v1alpha1 |
+| livestreamdvrsession | v1alpha1 |
+| livestreaminput | v1alpha1 |
+
+| logging.cnrm.cloud.google.com | |
+| --- | --- |
+| logginglogscope | v1alpha1 |
+
+| managedkafka.cnrm.cloud.google.com | |
+| --- | --- |
+| managedkafkaacl | v1alpha1 |
+| managedkafkaconnectcluster | v1alpha1 |
+| managedkafkaconnector | v1alpha1 |
+| managedkafkaschemaregistry | v1alpha1 |
+
 | management.cattle.io | |
 | --- | --- |
 | authconfig | v3 |
@@ -386,15 +773,38 @@ This page lists missing CRD validation schemas that are present in alternative c
 | projectroletemplatebinding | v3 |
 | roletemplate | v3 |
 
+| mapmanagement.cnrm.cloud.google.com | |
+| --- | --- |
+| mapmanagementmapconfig | v1alpha1 |
+| mapmanagementmapcontextconfig | v1alpha1 |
+| mapmanagementstyleconfig | v1alpha1 |
+
 | mattermost.com | |
 | --- | --- |
 | clusterinstallation | v1alpha1 |
 | mattermostrestoredb | v1alpha1 |
 
+| memorystore.cnrm.cloud.google.com | |
+| --- | --- |
+| memorystoreinstanceendpoint | v1alpha1 |
+
 | messaging.knative.dev | |
 | --- | --- |
 | channel | v1 |
 | subscription | v1 |
+
+| migrationcenter.cnrm.cloud.google.com | |
+| --- | --- |
+| migrationcentergroup | v1alpha1 |
+| migrationcenterimportjob | v1alpha1 |
+| migrationcenterpreferenceset | v1alpha1 |
+| migrationcenterreportconfig | v1alpha1 |
+| migrationcentersource | v1alpha1 |
+
+| modelarmor.cnrm.cloud.google.com | |
+| --- | --- |
+| modelarmorfloorsetting | v1alpha1 |
+| modelarmortemplate | v1alpha1 |
 
 | monitoring.googleapis.com | |
 | --- | --- |
@@ -440,6 +850,24 @@ This page lists missing CRD validation schemas that are present in alternative c
 | providerconfigusage | v1alpha1 |
 | user | v1alpha1 |
 
+| netapp.cnrm.cloud.google.com | |
+| --- | --- |
+| netappactivedirectory | v1alpha1 |
+| netapphostgroup | v1alpha1 |
+| netappkmsconfig | v1alpha1 |
+| netappquotarule | v1alpha1 |
+| netappreplication | v1alpha1 |
+
+| networkconnectivity.cnrm.cloud.google.com | |
+| --- | --- |
+| networkconnectivitydestination | v1alpha1 |
+| networkconnectivitymulticlouddatatransferconfig | v1alpha1 |
+| networkconnectivitypolicybasedroute | v1alpha1 |
+| networkconnectivityregionalendpoint | v1alpha1 |
+| networkconnectivityserviceconnectionmap | v1alpha1 |
+| networkconnectivityserviceconnectiontoken | v1alpha1 |
+| networkconnectivitytransport | v1alpha1 |
+
 | networking.gke.io | |
 | --- | --- |
 | gcproutingextension | v1 |
@@ -463,6 +891,52 @@ This page lists missing CRD validation schemas that are present in alternative c
 | clusternetworkpolicy | v1alpha1 |
 | clusterpolicyendpoint | v1alpha1 |
 
+| networkmanagement.cnrm.cloud.google.com | |
+| --- | --- |
+| networkmanagementvpcflowlogsconfig | v1alpha1 |
+
+| networksecurity.cnrm.cloud.google.com | |
+| --- | --- |
+| networksecurityaddressgroup | v1alpha1 |
+| networksecurityauthzpolicy | v1alpha1 |
+| networksecuritybackendauthenticationconfig | v1alpha1 |
+| networksecuritydnsthreatdetector | v1alpha1 |
+| networksecurityfirewallendpoint | v1alpha1 |
+| networksecurityfirewallendpointassociation | v1alpha1 |
+| networksecuritygatewaysecuritypolicy | v1alpha1 |
+| networksecuritygatewaysecuritypolicyrule | v1alpha1 |
+| networksecurityinterceptdeployment | v1alpha1 |
+| networksecurityinterceptdeploymentgroup | v1alpha1 |
+| networksecurityinterceptendpointgroup | v1alpha1 |
+| networksecurityinterceptendpointgroupassociation | v1alpha1 |
+| networksecuritymirroringdeployment | v1alpha1 |
+| networksecuritymirroringdeploymentgroup | v1alpha1 |
+| networksecuritymirroringendpointgroup | v1alpha1 |
+| networksecuritymirroringendpointgroupassociation | v1alpha1 |
+| networksecuritypartnerssegateway | v1alpha1 |
+| networksecuritypartnersserealm | v1alpha1 |
+| networksecuritysacrealm | v1alpha1 |
+| networksecuritysecurityprofile | v1alpha1 |
+| networksecuritysecurityprofilegroup | v1alpha1 |
+| networksecuritytlsinspectionpolicy | v1alpha1 |
+| networksecurityurllist | v1alpha1 |
+
+| networkservices.cnrm.cloud.google.com | |
+| --- | --- |
+| networkservicesauthzextension | v1alpha1 |
+| networkserviceslbedgeextension | v1alpha1 |
+| networkserviceslbrouteextension | v1alpha1 |
+| networkserviceslbtrafficextension | v1alpha1 |
+| networkservicesservicelbpolicy | v1alpha1 |
+| networkserviceswasmplugin | v1alpha1 |
+
+| notebooks.cnrm.cloud.google.com | |
+| --- | --- |
+| notebookinstancev2 | v1alpha1 |
+| notebooksexecution | v1alpha1 |
+| notebooksruntime | v1alpha1 |
+| notebooksschedule | v1alpha1 |
+
 | observability.giantswarm.io | |
 | --- | --- |
 | silence | v1alpha2 |
@@ -476,9 +950,24 @@ This page lists missing CRD validation schemas that are present in alternative c
 | knativeeventing | v1beta1 |
 | knativeserving | v1beta1 |
 
+| oracledatabase.cnrm.cloud.google.com | |
+| --- | --- |
+| oracledatabaseautonomousdatabase | v1alpha1 |
+| oracledatabasecloudexadatainfrastructure | v1alpha1 |
+| oracledatabasecloudvmcluster | v1alpha1 |
+| oracledatabaseexadbvmcluster | v1alpha1 |
+
 | orgpolicy.cnrm.cloud.google.com | |
 | --- | --- |
 | orgpolicypolicy | v1beta1 |
+
+| parallelstore.cnrm.cloud.google.com | |
+| --- | --- |
+| parallelstoreinstance | v1alpha1 |
+
+| parametermanager.cnrm.cloud.google.com | |
+| --- | --- |
+| parametermanagerparameterversion | v1alpha1 |
 
 | platform.confluent.io | |
 | --- | --- |
@@ -519,9 +1008,21 @@ This page lists missing CRD validation schemas that are present in alternative c
 | permission | v1alpha1 |
 | resourceshare | v1alpha1 |
 
+| rapidmigrationassessment.cnrm.cloud.google.com | |
+| --- | --- |
+| rapidmigrationassessmentcollector | v1alpha1 |
+
+| rds.valkey.buf.red | |
+| --- | --- |
+| valkey | v1alpha1 |
+
 | readiness.node.x-k8s.io | |
 | --- | --- |
 | nodereadinessrule | v1alpha1 |
+
+| redis.cnrm.cloud.google.com | |
+| --- | --- |
+| redisclusterendpoint | v1alpha1 |
 
 | renovate-operator.mogenius.com | |
 | --- | --- |
@@ -536,6 +1037,12 @@ This page lists missing CRD validation schemas that are present in alternative c
 | pulpbackup | v1 |
 | pulprestore | v1 |
 
+| retail.cnrm.cloud.google.com | |
+| --- | --- |
+| retailcontrol | v1alpha1 |
+| retailmodel | v1alpha1 |
+| retailservingconfig | v1alpha1 |
+
 | rke-machine-config.cattle.io | |
 | --- | --- |
 | hetznerconfig | v1 |
@@ -545,9 +1052,44 @@ This page lists missing CRD validation schemas that are present in alternative c
 | custommachine | v1 |
 | etcdsnapshot | v1 |
 
+| run.cnrm.cloud.google.com | |
+| --- | --- |
+| runworkerpool | v1alpha1 |
+
+| saasservicemgmt.cnrm.cloud.google.com | |
+| --- | --- |
+| saasservicemgmtrelease | v1alpha1 |
+| saasservicemgmtrollout | v1alpha1 |
+| saasservicemgmtrolloutkind | v1alpha1 |
+| saasservicemgmttenant | v1alpha1 |
+| saasservicemgmtunit | v1alpha1 |
+| saasservicemgmtunitkind | v1alpha1 |
+
 | secret-sync.gke.io | |
 | --- | --- |
 | secretsync | v1 |
+
+| securesourcemanager.cnrm.cloud.google.com | |
+| --- | --- |
+| securesourcemanagerbranchrule | v1alpha1 |
+| securesourcemanagerhook | v1alpha1 |
+
+| securitycenter.cnrm.cloud.google.com | |
+| --- | --- |
+| securitycenterbigqueryexport | v1alpha1 |
+| securitycentereventthreatdetectioncustommodule | v1alpha1 |
+| securitycentermuteconfig | v1alpha1 |
+| securitycentersecurityhealthanalyticscustommodule | v1alpha1 |
+
+| securitycentermanagement.cnrm.cloud.google.com | |
+| --- | --- |
+| securitycentermanagementeventthreatdetectioncustommodule | v1alpha1 |
+| securitycentermanagementsecurityhealthanalyticscustommodule | v1alpha1 |
+
+| securityposture.cnrm.cloud.google.com | |
+| --- | --- |
+| securitypostureposture | v1alpha1 |
+| securitypostureposturedeployment | v1alpha1 |
 
 | serving.knative.dev | |
 | --- | --- |
@@ -574,11 +1116,34 @@ This page lists missing CRD validation schemas that are present in alternative c
 | pingsource | v1, v1beta2 |
 | sinkbinding | v1 |
 
+| spanner.cnrm.cloud.google.com | |
+| --- | --- |
+| spannerinstancepartition | v1alpha1 |
+
+| sqladmin.cnrm.cloud.google.com | |
+| --- | --- |
+| sqladminbackup | v1alpha1 |
+
+| storage.cnrm.cloud.google.com | |
+| --- | --- |
+| storagerapidcache | v1alpha1 |
+
+| storageinsights.cnrm.cloud.google.com | |
+| --- | --- |
+| storageinsightsdatasetconfig | v1alpha1 |
+| storageinsightsreportconfig | v1alpha1 |
+
 | stunner.l7mp.io | |
 | --- | --- |
 | siptrunk | v1alpha1 |
 | tcproute | v1 |
 | turnroute | v1 |
+
+| telcoautomation.cnrm.cloud.google.com | |
+| --- | --- |
+| telcoautomationblueprint | v1alpha1 |
+| telcoautomationdeployment | v1alpha1 |
+| telcoautomationorchestrationcluster | v1alpha1 |
 
 | tempo.grafana.com | |
 | --- | --- |
@@ -594,18 +1159,112 @@ This page lists missing CRD validation schemas that are present in alternative c
 | workerdeployment | v1alpha1 |
 | workerresourcetemplate | v1alpha1 |
 
+| testing.cnrm.cloud.google.com | |
+| --- | --- |
+| testingdevicesession | v1alpha1 |
+
 | tinkerbell.org | |
 | --- | --- |
 | workflowruleset | v1alpha1 |
+
+| tpu.cnrm.cloud.google.com | |
+| --- | --- |
+| tpuqueuedresource | v1alpha1 |
+
+| transcoder.cnrm.cloud.google.com | |
+| --- | --- |
+| transcoderjob | v1alpha1 |
+| transcoderjobtemplate | v1alpha1 |
+
+| translate.cnrm.cloud.google.com | |
+| --- | --- |
+| translateadaptivemtdataset | v1alpha1 |
+| translatedataset | v1alpha1 |
+| translateglossary | v1alpha1 |
+| translateglossaryentry | v1alpha1 |
+| translatemodel | v1alpha1 |
 
 | trust-manager.io | |
 | --- | --- |
 | clusterbundle | v1alpha2 |
 
+| valkey.buf.red | |
+| --- | --- |
+| cluster | v1alpha1 |
+| failover | v1alpha1 |
+| sentinel | v1alpha1 |
+| user | v1alpha1 |
+
 | valkey.io | |
 | --- | --- |
 | valkeycluster | v1alpha1 |
 | valkeynode | v1alpha1 |
+
+| vectorsearch.cnrm.cloud.google.com | |
+| --- | --- |
+| vectorsearchcollection | v1alpha1 |
+| vectorsearchindex | v1alpha1 |
+
+| vertexai.cnrm.cloud.google.com | |
+| --- | --- |
+| vertexaidatalabelingjob | v1alpha1 |
+| vertexaideploymentresourcepool | v1alpha1 |
+| vertexaiexamplestore | v1alpha1 |
+| vertexaifeaturegroup | v1alpha1 |
+| vertexaitensorboardexperiment | v1alpha1 |
+
+| videostitcher.cnrm.cloud.google.com | |
+| --- | --- |
+| videostitchercdnkey | v1alpha1 |
+| videostitcherliveconfig | v1alpha1 |
+| videostitcherslate | v1alpha1 |
+| videostitchervodconfig | v1alpha1 |
+
+| vision.cnrm.cloud.google.com | |
+| --- | --- |
+| visionproduct | v1alpha1 |
+| visionproductset | v1alpha1 |
+| visionreferenceimage | v1alpha1 |
+
+| visionai.cnrm.cloud.google.com | |
+| --- | --- |
+| visionaiannotation | v1alpha1 |
+| visionaiapplication | v1alpha1 |
+| visionaiasset | v1alpha1 |
+| visionaicluster | v1alpha1 |
+| visionaicollection | v1alpha1 |
+| visionaicorpus | v1alpha1 |
+| visionaidataschema | v1alpha1 |
+| visionaiindex | v1alpha1 |
+| visionaiindexendpoint | v1alpha1 |
+| visionaioperator | v1alpha1 |
+| visionaiprocessor | v1alpha1 |
+| visionaisearchconfig | v1alpha1 |
+| visionaisearchhypernym | v1alpha1 |
+| visionaistream | v1alpha1 |
+
+| vmmigration.cnrm.cloud.google.com | |
+| --- | --- |
+| vmmigrationdatacenterconnector | v1alpha1 |
+| vmmigrationgroup | v1alpha1 |
+| vmmigrationmigratingvm | v1alpha1 |
+| vmmigrationsource | v1alpha1 |
+| vmmigrationtargetproject | v1alpha1 |
+
+| vmwareengine.cnrm.cloud.google.com | |
+| --- | --- |
+| vmwareenginecluster | v1alpha1 |
+| vmwareengineloggingserver | v1alpha1 |
+| vmwareenginemanagementdnszonebinding | v1alpha1 |
+| vmwareengineprivateconnection | v1alpha1 |
+
+| websecurityscanner.cnrm.cloud.google.com | |
+| --- | --- |
+| websecurityscannerscanconfig | v1alpha1 |
+
+| workloadmanager.cnrm.cloud.google.com | |
+| --- | --- |
+| workloadmanagerevaluation | v1alpha1 |
 
 ### Ignored Schemas
 
