@@ -25,7 +25,14 @@
           "type": "integer",
           "format": "int64",
           "maximum": 4294967295,
-          "minimum": 0
+          "allOf": [
+            {
+              "minimum": 0
+            },
+            {
+              "minimum": 1
+            }
+          ]
         },
         "bindMode": {
           "description": "BindMode indicates whether to listen for BGP connections on all addresses (None)\nor only on the node's canonical IP address Node.Spec.BGP.IPvXAddress (NodeIP).\nDefault behaviour is to listen for BGP connections on all addresses.",
