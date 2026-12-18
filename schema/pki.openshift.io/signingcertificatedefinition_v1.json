@@ -23,6 +23,28 @@
         "secret"
       ],
       "properties": {
+        "issuer": {
+          "description": "issuer references the SigningCertificateDefinition whose live signing\ncertificate is expected to issue this signer's certificate.\nIt is optional; when omitted, this signer's certificate is expected to be\nself-signed, rooting a certificate chain.\nWhen present, this signer is an intermediate whose certificate is\nexpected to be issued by the referenced definition's live material.\nObserved issuance is recorded on SigningCertificate.spec.issuer;\ncontrollers verify it matches this declared issuer before regenerating.\nRotation orchestrators use these declared edges to resolve rotation\nscopes, stage rotation fan-out, and detect issuer cycles.",
+          "type": "object",
+          "required": [
+            "name"
+          ],
+          "properties": {
+            "name": {
+              "description": "name is the metadata.name of the upstream SigningCertificateDefinition.\nMust be between 1 and 253 characters and a lowercase RFC 1123\nsubdomain: alphanumeric characters, '-' or '.', starting and ending\nwith an alphanumeric character.\nThis field is required.",
+              "type": "string",
+              "maxLength": 253,
+              "minLength": 1,
+              "x-kubernetes-validations": [
+                {
+                  "rule": "self.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$')",
+                  "message": "name must be a lowercase RFC 1123 subdomain"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
         "secret": {
           "description": "secret is the required reference to the Secret containing the signing certificate.\nBoth its name and namespace are required.",
           "type": "object",
@@ -132,7 +154,13 @@
           "description": "nextSigningCertificateOrdinal is the ordinal to use for the next signing certificate.\nIt is optional and defaults to zero when omitted.\nWhen specified, must be at least 1.",
           "type": "integer",
           "format": "int64",
-          "minimum": 1
+          "minimum": 1,
+          "x-kubernetes-validations": [
+            {
+              "rule": "self \u003e= oldSelf",
+              "message": "nextSigningCertificateOrdinal must only increase"
+            }
+          ]
         }
       },
       "additionalProperties": false

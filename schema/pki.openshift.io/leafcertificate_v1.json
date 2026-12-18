@@ -20,7 +20,8 @@
       "description": "spec is the required observed configuration of the certificate.\nspec is immutable.",
       "type": "object",
       "required": [
-        "leafCertificateDefinition"
+        "leafCertificateDefinition",
+        "thumbprint"
       ],
       "properties": {
         "algorithm": {
@@ -28,50 +29,6 @@
           "type": "string",
           "maxLength": 256,
           "minLength": 1
-        },
-        "issuer": {
-          "description": "issuer is reference to the signing certificate that issued this leaf certificate.\nissuer is optional.\nWhen omitted, we could not determine the issuer for this leaf certificate.",
-          "type": "object",
-          "required": [
-            "thumbprint"
-          ],
-          "properties": {
-            "signingCertificate": {
-              "description": "signingCertificate is a reference to the SigningCertificate that issued the certificate.\nsigningCertificate is optional, and when omitted means that we do not know where the\nsigning certificate that issued the certificate originated from.",
-              "type": "object",
-              "required": [
-                "name"
-              ],
-              "properties": {
-                "name": {
-                  "description": "name is the metadata.name of the upstream SigningCertificate.\nMust be between 1 and 253 characters and a lowercase RFC 1123\nsubdomain: alphanumeric characters, '-' or '.', starting and ending\nwith an alphanumeric character.\nThis field is required.",
-                  "type": "string",
-                  "maxLength": 253,
-                  "minLength": 1,
-                  "x-kubernetes-validations": [
-                    {
-                      "rule": "self.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$')",
-                      "message": "name must be a lowercase RFC 1123 subdomain"
-                    }
-                  ]
-                }
-              },
-              "additionalProperties": false
-            },
-            "thumbprint": {
-              "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded signing certificate.\nMust be exactly 64 characters drawn from 0-9 and a-f.\nthumbprint is required.",
-              "type": "string",
-              "maxLength": 64,
-              "minLength": 64,
-              "x-kubernetes-validations": [
-                {
-                  "rule": "self.matches('^[0-9a-f]{64}$')",
-                  "message": "must be a lowercase hexadecimal SHA-256 digest: exactly 64 characters drawn from 0-9 and a-f"
-                }
-              ]
-            }
-          },
-          "additionalProperties": false
         },
         "leafCertificateDefinition": {
           "description": "leafCertificateDefinition is the required reference to the LeafCertificateDefinition\nthat defines this leaf certificate in the cluster.",
@@ -96,7 +53,7 @@
           "additionalProperties": false
         },
         "thumbprint": {
-          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded certificate.\nMust be exactly 64 characters drawn from 0-9 and a-f.\nWhen omitted, there is no certificate in the backing Secret.",
+          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded certificate.\nMust be exactly 64 characters drawn from 0-9 and a-f.\nthumbprint is required.",
           "type": "string",
           "maxLength": 64,
           "minLength": 64,
@@ -182,6 +139,50 @@
             "type"
           ],
           "x-kubernetes-list-type": "map"
+        },
+        "issuer": {
+          "description": "issuer is the verified issuer of this leaf certificate.\nissuer is optional.",
+          "type": "object",
+          "required": [
+            "thumbprint"
+          ],
+          "properties": {
+            "signingCertificate": {
+              "description": "signingCertificate is a reference to the SigningCertificate that issued the certificate.\nsigningCertificate is optional.\nWhen omitted, there is not yet a SigningCertificate associated with the thumbprint.",
+              "type": "object",
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "description": "name is the metadata.name of the upstream SigningCertificate.\nMust be between 1 and 253 characters and a lowercase RFC 1123\nsubdomain: alphanumeric characters, '-' or '.', starting and ending\nwith an alphanumeric character.\nThis field is required.",
+                  "type": "string",
+                  "maxLength": 253,
+                  "minLength": 1,
+                  "x-kubernetes-validations": [
+                    {
+                      "rule": "self.matches('^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$')",
+                      "message": "name must be a lowercase RFC 1123 subdomain"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "thumbprint": {
+              "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded signing certificate.\nMust be exactly 64 characters drawn from 0-9 and a-f.\nthumbprint is required.",
+              "type": "string",
+              "maxLength": 64,
+              "minLength": 64,
+              "x-kubernetes-validations": [
+                {
+                  "rule": "self.matches('^[0-9a-f]{64}$')",
+                  "message": "must be a lowercase hexadecimal SHA-256 digest: exactly 64 characters drawn from 0-9 and a-f"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
         }
       },
       "additionalProperties": false

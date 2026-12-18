@@ -84,7 +84,7 @@
           "additionalProperties": false
         },
         "certPath": {
-          "description": "CertPath is the path where certificates exist. When set, it takes precedence over ClientSecret for types that use certs like ServicePrincipalCertificate.",
+          "description": "CertPath is the path where certificates exist. When set, it takes precedence over ClientSecret for types that use certs like ServicePrincipalCertificate.\nThe path must be absolute, must not contain \"..\", and must be inside an explicitly allowed directory\nvia the --identity-cert-path-allowed-dirs controller manager flag. Symlinks under that directory\nmust be relative and their targets must resolve within the allowed directory. Reading certificates from the\ncontroller manager filesystem is disabled by default: reference a Secret with ClientSecret instead.",
           "type": "string"
         },
         "clientID": {
@@ -92,7 +92,7 @@
           "type": "string"
         },
         "clientSecret": {
-          "description": "ClientSecret is a secret reference which should contain either a Service Principal password or certificate secret.",
+          "description": "ClientSecret is a secret reference which should contain either a Service Principal password or certificate secret.\nThe Secret must be in the same namespace as the AzureClusterIdentity: namespace must be empty\n(semantically equivalent to using the identity's namespace) or equal to the identity's namespace.",
           "type": "object",
           "properties": {
             "name": {
@@ -132,7 +132,7 @@
           "type": "string"
         },
         "userAssignedIdentityCredentialsPath": {
-          "description": "UserAssignedIdentityCredentialsPath is the path where an existing JSON file exists containing the JSON format of\na UserAssignedIdentityCredentials struct.\nSee the msi-dataplane for more details on UserAssignedIdentityCredentials - https://github.com/Azure/msi-dataplane/blob/main/pkg/dataplane/internal/client/models.go#L125",
+          "description": "UserAssignedIdentityCredentialsPath is the path where an existing JSON file exists containing the JSON format of\na UserAssignedIdentityCredentials struct.\nSee the msi-dataplane for more details on UserAssignedIdentityCredentials - https://github.com/Azure/msi-dataplane/blob/main/pkg/dataplane/internal/client/models.go#L125\nThe path must be absolute, must not contain \"..\", and must be inside an explicitly allowed directory\nvia the --identity-credentials-path-allowed-dirs controller manager flag. Symlinks under that directory\nmust be relative and their targets must resolve within the allowed directory. Reading credentials from the\ncontroller manager filesystem is disabled by default.",
           "type": "string"
         }
       },

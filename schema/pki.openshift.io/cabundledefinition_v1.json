@@ -249,10 +249,16 @@
           "x-kubernetes-list-type": "map"
         },
         "nextCABundleOrdinal": {
-          "description": "nextCABundleOrdinal is the ordinal to use for the next certificate authority bundle.\nIt is optional and defaults to zero when omitted.\nWhen specified, must be at least 1.",
+          "description": "nextCABundleOrdinal is the ordinal to use for the next certificate authority bundle.\nIt is optional and defaults to zero when omitted.\nWhen specified, must be at least 1.\nMust only increase in value.",
           "type": "integer",
           "format": "int64",
-          "minimum": 1
+          "minimum": 1,
+          "x-kubernetes-validations": [
+            {
+              "rule": "self \u003e= oldSelf",
+              "message": "nextCABundleOrdinal must only increase"
+            }
+          ]
         }
       },
       "additionalProperties": false

@@ -155,7 +155,13 @@
           "description": "nextLeafCertificateOrdinal is the ordinal to use for the next leaf certificate.\nIt is optional and defaults to zero when omitted.\nWhen specified, must be at least 1.",
           "type": "integer",
           "format": "int64",
-          "minimum": 1
+          "minimum": 1,
+          "x-kubernetes-validations": [
+            {
+              "rule": "self \u003e= oldSelf",
+              "message": "nextLeafCertificateOrdinal must only increase"
+            }
+          ]
         }
       },
       "additionalProperties": false
