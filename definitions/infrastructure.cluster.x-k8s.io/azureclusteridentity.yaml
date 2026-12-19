@@ -3,7 +3,7 @@ kind: CustomResourceDefinition
 metadata:
   annotations:
     cert-manager.io/inject-ca-from: CERTIFICATE_NAMESPACE_PLACEHOLDER/CERTIFICATE_NAME_PLACEHOLDER
-    controller-gen.kubebuilder.io/version: v0.21.0
+    controller-gen.kubebuilder.io/version: v0.23.0
   labels:
     cluster.x-k8s.io/v1beta1: v1beta1
   name: azureclusteridentities.infrastructure.cluster.x-k8s.io
@@ -143,8 +143,8 @@ spec:
                 type: string
               clientID:
                 description: |-
-                  ClientID is the service principal client ID.
-                  Both User Assigned MSI and SP can use this field.
+                  ClientID is the service principal or user-assigned MSI client ID.
+                  All identity types except AzureCLI require this property; the value may be empty.
                 type: string
               clientSecret:
                 description: |-
@@ -175,7 +175,7 @@ spec:
               type:
                 description: |-
                   Type is the type of Azure Identity used.
-                  ServicePrincipal, ServicePrincipalCertificate, UserAssignedMSI, ManualServicePrincipal, UserAssignedIdentityCredential, or WorkloadIdentity.
+                  ServicePrincipal, ServicePrincipalCertificate, UserAssignedMSI, ManualServicePrincipal, UserAssignedIdentityCredential, WorkloadIdentity, or AzureCLI.
                 enum:
                 - ServicePrincipal
                 - UserAssignedMSI
@@ -183,6 +183,7 @@ spec:
                 - ServicePrincipalCertificate
                 - WorkloadIdentity
                 - UserAssignedIdentityCredential
+                - AzureCLI
                 type: string
               userAssignedIdentityCredentialsCloudType:
                 description: |-
@@ -201,10 +202,13 @@ spec:
                   controller manager filesystem is disabled by default.
                 type: string
             required:
-            - clientID
             - tenantID
             - type
             type: object
+            x-kubernetes-validations:
+            - fieldPath: .clientID
+              message: clientID must be present when type is not AzureCLI
+              rule: self.type == 'AzureCLI' || has(self.clientID)
           status:
             description: AzureClusterIdentityStatus defines the observed state of
               AzureClusterIdentity.

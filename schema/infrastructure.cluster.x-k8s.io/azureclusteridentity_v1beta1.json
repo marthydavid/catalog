@@ -17,7 +17,6 @@
       "description": "AzureClusterIdentitySpec defines the parameters that are used to create an AzureIdentity.",
       "type": "object",
       "required": [
-        "clientID",
         "tenantID",
         "type"
       ],
@@ -88,7 +87,7 @@
           "type": "string"
         },
         "clientID": {
-          "description": "ClientID is the service principal client ID.\nBoth User Assigned MSI and SP can use this field.",
+          "description": "ClientID is the service principal or user-assigned MSI client ID.\nAll identity types except AzureCLI require this property; the value may be empty.",
           "type": "string"
         },
         "clientSecret": {
@@ -116,7 +115,7 @@
           "type": "string"
         },
         "type": {
-          "description": "Type is the type of Azure Identity used.\nServicePrincipal, ServicePrincipalCertificate, UserAssignedMSI, ManualServicePrincipal, UserAssignedIdentityCredential, or WorkloadIdentity.",
+          "description": "Type is the type of Azure Identity used.\nServicePrincipal, ServicePrincipalCertificate, UserAssignedMSI, ManualServicePrincipal, UserAssignedIdentityCredential, WorkloadIdentity, or AzureCLI.",
           "type": "string",
           "enum": [
             "ServicePrincipal",
@@ -124,7 +123,8 @@
             "ManualServicePrincipal",
             "ServicePrincipalCertificate",
             "WorkloadIdentity",
-            "UserAssignedIdentityCredential"
+            "UserAssignedIdentityCredential",
+            "AzureCLI"
           ]
         },
         "userAssignedIdentityCredentialsCloudType": {
@@ -136,7 +136,14 @@
           "type": "string"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "x-kubernetes-validations": [
+        {
+          "rule": "self.type == 'AzureCLI' || has(self.clientID)",
+          "message": "clientID must be present when type is not AzureCLI",
+          "fieldPath": ".clientID"
+        }
+      ]
     },
     "status": {
       "description": "AzureClusterIdentityStatus defines the observed state of AzureClusterIdentity.",
