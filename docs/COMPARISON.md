@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 84.40% | 4577 | 11249 | 83 |
+| 84.36% | 4579 | 11249 | 83 |
 
 ### Missing Schemas
 
@@ -707,6 +707,11 @@ This page lists missing CRD validation schemas that are present in alternative c
 | kubefledged.io | |
 | --- | --- |
 | imagecache | v1alpha2 |
+
+| kubeflow.org | |
+| --- | --- |
+| workspace | v1beta1 |
+| workspacekind | v1beta1 |
 
 | kubernetes.crossplane.io | |
 | --- | --- |
