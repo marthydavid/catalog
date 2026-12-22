@@ -1245,6 +1245,246 @@
           "type": "integer",
           "format": "int32"
         },
+        "resources": {
+          "description": "resources optionally configures per-replica resources for the router and\nhaproxy containers independently. At least one container must be configured.\nWhen omitted, the platform is left to choose reasonable defaults, which\nare subject to change over time. The current defaults are requests of 25m\nCPU and 64Mi memory for router, requests of 100m CPU and 256Mi memory for\nhaproxy, and no limits for either container.\n\nThe values set here are not validated against what the workload needs;\nsetting them too low or too high can make the router unavailable, and Red\nHat does not support issues caused by such values. See the request and\nlimit fields for the specific risks of each. The cluster administrator is\nresponsible for choosing appropriate values.",
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "haproxy": {
+              "description": "haproxy optionally configures resources for the proxy that handles ingress\ntraffic. It runs as a restartable init sidecar in the router pod. When\nspecified, it must be a list of 1 to 8 resource overrides with unique\nnames. Removing an entry restores the platform default for that resource.\nWhen omitted, the platform applies its default for the haproxy container,\nas described on the spec.resources field.",
+              "type": "array",
+              "maxItems": 8,
+              "minItems": 1,
+              "items": {
+                "description": "IngressControllerContainerResource defines an override for one resource.",
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "limit": {
+                    "description": "limit optionally sets the maximum amount of this resource per replica.\n\nWARNING: setting a limit on a cluster component such as the router is\ndiscouraged, the platform does not validate it against what the container\nneeds, and the cluster administrator accepts responsibility for any\nunavailability it causes; the platform default of no limit, described on\nspec.resources, is the supported configuration. A CPU limit that the\ncontainer exceeds is enforced by throttling, which appears as latency\nspikes, timeouts and 5xx responses under bursty traffic. A memory limit\nbelow the working set of the container causes it to be OOMKilled and\nrestarted, and while a container that serves traffic is restarting, the\nroutes handled by that replica are unavailable; with a single replica that\nis an ingress outage. Because a limit-only entry also becomes the request,\na limit that the nodes cannot satisfy leaves the pods Pending. The\nplatform never re-evaluates the limit, so a value that works today can\nstart causing these failures as route count, configuration size or traffic\ngrows.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and\nmust not be less than request. Extended resource values must be whole\nnumbers; hugepage values must be whole multiples of the page size. For\nextended resources and hugepages, an explicit request must equal limit.\nWhen request is omitted, the operator uses limit as the effective request,\nwithout defaulting the API field. When limit is omitted, the platform\ndefault applies (currently no limit), unless a LimitRange in the router\nnamespace applies one.",
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "x-kubernetes-int-or-string": true,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "type(self) == int ? self \u003e 0 : isQuantity(self) \u0026\u0026 quantity(self).isGreaterThan(quantity('0'))",
+                        "message": "limit must be a positive, non-zero quantity"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "description": "name is required and identifies cpu, memory, ephemeral-storage, hugepages-\u003csize\u003e,\nor a domain-qualified extended resource such as example.com/device.\nIt must be a Kubernetes qualified name of 1 to 253 characters: an optional\nlowercase DNS subdomain and slash followed by an alphanumeric name of at most\n63 characters, with '-', '_' and '.' allowed internally. Extended resource\ndomains must not be kubernetes.io or its subdomains, and names must not\nstart with 'requests.'. Hugepage sizes must be valid quantities of 1 to 20\ncharacters representing a positive, whole number of bytes.",
+                    "type": "string",
+                    "maxLength": 253,
+                    "minLength": 1,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "!format.qualifiedName().validate(self).hasValue()",
+                        "message": "name must be a valid Kubernetes qualified name"
+                      },
+                      {
+                        "rule": "self in ['cpu', 'memory', 'ephemeral-storage'] || self.startsWith('hugepages-') || self.contains('/')",
+                        "message": "name must be cpu, memory, ephemeral-storage, hugepages-\u003csize\u003e, or an extended resource"
+                      },
+                      {
+                        "rule": "!self.contains('/') || !(self.split('/')[0] == 'kubernetes.io' || self.split('/')[0].endsWith('.kubernetes.io'))",
+                        "message": "extended resource names must not use the reserved kubernetes.io domain"
+                      },
+                      {
+                        "rule": "!self.startsWith('requests.')",
+                        "message": "resource names must not start with 'requests.'"
+                      },
+                      {
+                        "rule": "!self.startsWith('hugepages-') || (self.substring(10).size() \u003c= 20 \u0026\u0026 isQuantity(self.substring(10)) \u0026\u0026 quantity(self.substring(10)).isInteger() \u0026\u0026 quantity(self.substring(10)).isGreaterThan(quantity('0')))",
+                        "message": "hugepage size must be a positive whole-byte quantity of at most 20 characters"
+                      }
+                    ]
+                  },
+                  "request": {
+                    "description": "request optionally sets the minimum amount of this resource per replica.\n\nWARNING: the platform does not validate this value against what the\ncontainer needs, and setting it too low or too high can break ingress. A\nrequest below what the container needs causes CPU throttling and makes the\npod more likely to be evicted when its node runs short of memory; users\nsee slow route updates, added latency, timeouts and 5xx responses. A\nrequest that the nodes cannot satisfy leaves ingress pods Pending, and a\nrolling update can then stall with fewer replicas than desired. A request\nis static: the platform never adjusts it as route count, configuration\nsize or traffic grows. Issues caused by an inappropriate value are not\nsupported, and the cluster administrator is responsible for choosing it;\nthe platform default described on spec.resources is the supported\nconfiguration.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and\nmust not exceed limit. Extended resources and hugepages require an equal\nlimit; extended resource values must be whole numbers, and hugepage values\nmust be whole multiples of the page size. When omitted with a limit, the\noperator uses that limit as the effective request, without defaulting this\nAPI field. When there is no entry for a resource, the platform default\nrequest applies.",
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "x-kubernetes-int-or-string": true,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "type(self) == int ? self \u003e 0 : isQuantity(self) \u0026\u0026 quantity(self).isGreaterThan(quantity('0'))",
+                        "message": "request must be a positive, non-zero quantity"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "has(self.request) || has(self.limit)",
+                    "message": "at least one of request or limit must be set"
+                  },
+                  {
+                    "rule": "!has(self.request) || !has(self.limit) || (type(self.request) == int ? quantity('0').add(self.request) : quantity(self.request)).compareTo((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit))) \u003c= 0",
+                    "message": "limit must be greater than or equal to request"
+                  },
+                  {
+                    "rule": "!(self.name.contains('/') || self.name.startsWith('hugepages-')) || !has(self.request) || has(self.limit)",
+                    "message": "extended resources and hugepages requests require a limit"
+                  },
+                  {
+                    "rule": "!(self.name.contains('/') || self.name.startsWith('hugepages-')) || !has(self.request) || !has(self.limit) || (type(self.request) == int ? quantity('0').add(self.request) : quantity(self.request)).compareTo((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit))) == 0",
+                    "message": "extended resources and hugepages request must equal limit"
+                  },
+                  {
+                    "rule": "!self.name.contains('/') || !has(self.limit) || !(type(self.limit) == int || isQuantity(self.limit)) || (type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).isInteger()",
+                    "message": "extended resource limit must be a whole number"
+                  },
+                  {
+                    "rule": "!self.name.startsWith('hugepages-') || !has(self.limit) || !(type(self.limit) == int || isQuantity(self.limit)) || !isQuantity(self.name.substring(10)) || !quantity(self.name.substring(10)).isInteger() || !quantity(self.name.substring(10)).isGreaterThan(quantity('0')) || ((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).isInteger() \u0026\u0026 (type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).asInteger() % quantity(self.name.substring(10)).asInteger() == 0)",
+                    "message": "hugepages limit must be a whole multiple of the page size"
+                  }
+                ]
+              },
+              "x-kubernetes-list-map-keys": [
+                "name"
+              ],
+              "x-kubernetes-list-type": "map"
+            },
+            "router": {
+              "description": "router optionally configures resources for the controller that watches\nroutes and generates HAProxy configuration. When specified, it must be a\nlist of 1 to 8 resource overrides with unique names. Removing an entry\nrestores the platform default for that resource. When omitted, the\nplatform applies its default for the router container, as described on\nthe spec.resources field.",
+              "type": "array",
+              "maxItems": 8,
+              "minItems": 1,
+              "items": {
+                "description": "IngressControllerContainerResource defines an override for one resource.",
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "limit": {
+                    "description": "limit optionally sets the maximum amount of this resource per replica.\n\nWARNING: setting a limit on a cluster component such as the router is\ndiscouraged, the platform does not validate it against what the container\nneeds, and the cluster administrator accepts responsibility for any\nunavailability it causes; the platform default of no limit, described on\nspec.resources, is the supported configuration. A CPU limit that the\ncontainer exceeds is enforced by throttling, which appears as latency\nspikes, timeouts and 5xx responses under bursty traffic. A memory limit\nbelow the working set of the container causes it to be OOMKilled and\nrestarted, and while a container that serves traffic is restarting, the\nroutes handled by that replica are unavailable; with a single replica that\nis an ingress outage. Because a limit-only entry also becomes the request,\na limit that the nodes cannot satisfy leaves the pods Pending. The\nplatform never re-evaluates the limit, so a value that works today can\nstart causing these failures as route count, configuration size or traffic\ngrows.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and\nmust not be less than request. Extended resource values must be whole\nnumbers; hugepage values must be whole multiples of the page size. For\nextended resources and hugepages, an explicit request must equal limit.\nWhen request is omitted, the operator uses limit as the effective request,\nwithout defaulting the API field. When limit is omitted, the platform\ndefault applies (currently no limit), unless a LimitRange in the router\nnamespace applies one.",
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "x-kubernetes-int-or-string": true,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "type(self) == int ? self \u003e 0 : isQuantity(self) \u0026\u0026 quantity(self).isGreaterThan(quantity('0'))",
+                        "message": "limit must be a positive, non-zero quantity"
+                      }
+                    ]
+                  },
+                  "name": {
+                    "description": "name is required and identifies cpu, memory, ephemeral-storage, hugepages-\u003csize\u003e,\nor a domain-qualified extended resource such as example.com/device.\nIt must be a Kubernetes qualified name of 1 to 253 characters: an optional\nlowercase DNS subdomain and slash followed by an alphanumeric name of at most\n63 characters, with '-', '_' and '.' allowed internally. Extended resource\ndomains must not be kubernetes.io or its subdomains, and names must not\nstart with 'requests.'. Hugepage sizes must be valid quantities of 1 to 20\ncharacters representing a positive, whole number of bytes.",
+                    "type": "string",
+                    "maxLength": 253,
+                    "minLength": 1,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "!format.qualifiedName().validate(self).hasValue()",
+                        "message": "name must be a valid Kubernetes qualified name"
+                      },
+                      {
+                        "rule": "self in ['cpu', 'memory', 'ephemeral-storage'] || self.startsWith('hugepages-') || self.contains('/')",
+                        "message": "name must be cpu, memory, ephemeral-storage, hugepages-\u003csize\u003e, or an extended resource"
+                      },
+                      {
+                        "rule": "!self.contains('/') || !(self.split('/')[0] == 'kubernetes.io' || self.split('/')[0].endsWith('.kubernetes.io'))",
+                        "message": "extended resource names must not use the reserved kubernetes.io domain"
+                      },
+                      {
+                        "rule": "!self.startsWith('requests.')",
+                        "message": "resource names must not start with 'requests.'"
+                      },
+                      {
+                        "rule": "!self.startsWith('hugepages-') || (self.substring(10).size() \u003c= 20 \u0026\u0026 isQuantity(self.substring(10)) \u0026\u0026 quantity(self.substring(10)).isInteger() \u0026\u0026 quantity(self.substring(10)).isGreaterThan(quantity('0')))",
+                        "message": "hugepage size must be a positive whole-byte quantity of at most 20 characters"
+                      }
+                    ]
+                  },
+                  "request": {
+                    "description": "request optionally sets the minimum amount of this resource per replica.\n\nWARNING: the platform does not validate this value against what the\ncontainer needs, and setting it too low or too high can break ingress. A\nrequest below what the container needs causes CPU throttling and makes the\npod more likely to be evicted when its node runs short of memory; users\nsee slow route updates, added latency, timeouts and 5xx responses. A\nrequest that the nodes cannot satisfy leaves ingress pods Pending, and a\nrolling update can then stall with fewer replicas than desired. A request\nis static: the platform never adjusts it as route count, configuration\nsize or traffic grows. Issues caused by an inappropriate value are not\nsupported, and the cluster administrator is responsible for choosing it;\nthe platform default described on spec.resources is the supported\nconfiguration.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and\nmust not exceed limit. Extended resources and hugepages require an equal\nlimit; extended resource values must be whole numbers, and hugepage values\nmust be whole multiples of the page size. When omitted with a limit, the\noperator uses that limit as the effective request, without defaulting this\nAPI field. When there is no entry for a resource, the platform default\nrequest applies.",
+                    "maxLength": 20,
+                    "minLength": 1,
+                    "pattern": "^(\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))(([KMGTPE]i)|[numkMGTPE]|([eE](\\+|-)?(([0-9]+(\\.[0-9]*)?)|(\\.[0-9]+))))?$",
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "string"
+                      }
+                    ],
+                    "x-kubernetes-int-or-string": true,
+                    "x-kubernetes-validations": [
+                      {
+                        "rule": "type(self) == int ? self \u003e 0 : isQuantity(self) \u0026\u0026 quantity(self).isGreaterThan(quantity('0'))",
+                        "message": "request must be a positive, non-zero quantity"
+                      }
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "x-kubernetes-validations": [
+                  {
+                    "rule": "has(self.request) || has(self.limit)",
+                    "message": "at least one of request or limit must be set"
+                  },
+                  {
+                    "rule": "!has(self.request) || !has(self.limit) || (type(self.request) == int ? quantity('0').add(self.request) : quantity(self.request)).compareTo((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit))) \u003c= 0",
+                    "message": "limit must be greater than or equal to request"
+                  },
+                  {
+                    "rule": "!(self.name.contains('/') || self.name.startsWith('hugepages-')) || !has(self.request) || has(self.limit)",
+                    "message": "extended resources and hugepages requests require a limit"
+                  },
+                  {
+                    "rule": "!(self.name.contains('/') || self.name.startsWith('hugepages-')) || !has(self.request) || !has(self.limit) || (type(self.request) == int ? quantity('0').add(self.request) : quantity(self.request)).compareTo((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit))) == 0",
+                    "message": "extended resources and hugepages request must equal limit"
+                  },
+                  {
+                    "rule": "!self.name.contains('/') || !has(self.limit) || !(type(self.limit) == int || isQuantity(self.limit)) || (type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).isInteger()",
+                    "message": "extended resource limit must be a whole number"
+                  },
+                  {
+                    "rule": "!self.name.startsWith('hugepages-') || !has(self.limit) || !(type(self.limit) == int || isQuantity(self.limit)) || !isQuantity(self.name.substring(10)) || !quantity(self.name.substring(10)).isInteger() || !quantity(self.name.substring(10)).isGreaterThan(quantity('0')) || ((type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).isInteger() \u0026\u0026 (type(self.limit) == int ? quantity('0').add(self.limit) : quantity(self.limit)).asInteger() % quantity(self.name.substring(10)).asInteger() == 0)",
+                    "message": "hugepages limit must be a whole multiple of the page size"
+                  }
+                ]
+              },
+              "x-kubernetes-list-map-keys": [
+                "name"
+              ],
+              "x-kubernetes-list-type": "map"
+            }
+          },
+          "additionalProperties": false
+        },
         "routeAdmission": {
           "description": "routeAdmission defines a policy for handling new route claims (for example,\nto allow or deny claims across namespaces).\n\nIf empty, defaults will be applied. See specific routeAdmission fields\nfor details about their defaults.",
           "type": "object",
