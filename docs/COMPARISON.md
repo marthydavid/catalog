@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 84.36% | 4579 | 11269 | 83 |
+| 84.43% | 4630 | 11269 | 83 |
 
 ### Missing Schemas
 
@@ -506,6 +506,14 @@ This page lists missing CRD validation schemas that are present in alternative c
 | nodeclass | v1 |
 | nodediagnostic | v1alpha1 |
 | targetgroupbinding | v1 |
+
+| etcd-operator.cozystack.io | |
+| --- | --- |
+| etcdcluster | v1alpha2 |
+| etcddefrag | v1alpha2 |
+| etcddefragpolicy | v1alpha2 |
+| etcdmember | v1alpha2 |
+| etcdsnapshot | v1alpha2 |
 
 | eventarc.cnrm.cloud.google.com | |
 | --- | --- |
