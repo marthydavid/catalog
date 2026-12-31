@@ -9,7 +9,7 @@ This page lists missing CRD validation schemas that are present in alternative c
 
 | Coverage | Schemas in theirs | Schemas in /schema | Ignored Missing Schemas |
 | --- | --- | --- | --- |
-| 84.43% | 4630 | 11271 | 83 |
+| 84.43% | 4630 | 11272 | 83 |
 
 ### Missing Schemas
 
